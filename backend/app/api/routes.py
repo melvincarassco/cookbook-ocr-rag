@@ -5,7 +5,13 @@ from fastapi import APIRouter, Depends, Query, Request
 from pydantic import BaseModel, Field
 
 from backend.app.core.schemas import OCRStats, PageOCRResult, QueryResponse
-from backend.app.flavor.service import FlavorProfile, FlavorThesaurusService, PairBridgeResponse
+from backend.app.flavor.service import (
+    FLAVOR_CATALOG,
+    FlavorFamily,
+    FlavorProfile,
+    FlavorThesaurusService,
+    PairBridgeResponse,
+)
 from backend.app.ocr.checkpoint_store import OCRCheckpointStore
 from backend.app.rag.pipeline import CookbookService
 
@@ -69,6 +75,11 @@ async def query_cookbook(
     service: Annotated[CookbookService, Depends(get_service)],
 ) -> QueryResponse:
     return await service.query(payload.query)
+
+
+@router.get("/api/v1/flavor/catalog", response_model=list[FlavorFamily])
+async def flavor_catalog() -> list[FlavorFamily]:
+    return FLAVOR_CATALOG
 
 
 @router.post("/api/v1/flavor/profile", response_model=FlavorProfile)

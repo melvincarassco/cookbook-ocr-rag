@@ -84,6 +84,9 @@ def test_flavor_thesaurus_profile_and_pair_endpoints(tmp_path: Path) -> None:
 
     client = TestClient(create_app(settings=settings, service=svc, checkpoints=cp))
 
+    assert client.get("/api/v1/flavor/catalog").status_code == 200
+    assert len(client.get("/api/v1/flavor/catalog").json()) == 6
+
     prof = client.post("/api/v1/flavor/profile", json={"ingredient": "Saffron"})
     assert prof.status_code == 200
     body = prof.json()

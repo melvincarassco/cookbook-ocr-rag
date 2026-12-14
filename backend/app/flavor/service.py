@@ -61,6 +61,183 @@ class PairBridgeResponse(BaseModel):
     citations: list[Citation] = Field(default_factory=list)
 
 
+class CatalogIngredient(BaseModel):
+    name: str
+    notes: list[str]
+    top_pairings: list[str]
+
+
+class FlavorFamily(BaseModel):
+    family: str
+    description: str
+    ingredients: list[CatalogIngredient]
+
+
+FLAVOR_CATALOG: list[FlavorFamily] = [
+    FlavorFamily(
+        family="Warm & Spiced",
+        description="Aromatic spices with sweet, woody, or peppery warmth.",
+        ingredients=[
+            CatalogIngredient(
+                name="Saffron",
+                notes=["floral", "honeyed", "earthy"],
+                top_pairings=["Cardamom", "Basmati Rice", "White Chocolate"],
+            ),
+            CatalogIngredient(
+                name="Cardamom",
+                notes=["citrusy", "eucalyptus", "warm"],
+                top_pairings=["Coffee", "Saffron", "Mango"],
+            ),
+            CatalogIngredient(
+                name="Cinnamon",
+                notes=["sweet", "woody", "clove-like"],
+                top_pairings=["Apple", "Lamb", "Dark Chocolate"],
+            ),
+            CatalogIngredient(
+                name="Cumin",
+                notes=["earthy", "nutty", "toasted"],
+                top_pairings=["Coriander", "Chickpeas", "Roasted Carrot"],
+            ),
+            CatalogIngredient(
+                name="Star Anise",
+                notes=["licorice", "sweet", "peppery"],
+                top_pairings=["Pork", "Fennel", "Orange"],
+            ),
+        ],
+    ),
+    FlavorFamily(
+        family="Citrus & Bright",
+        description="High-acid, zesty ingredients that lift rich or fatty dishes.",
+        ingredients=[
+            CatalogIngredient(
+                name="Lemon",
+                notes=["tart", "zesty", "floral"],
+                top_pairings=["Thyme", "Garlic", "Salmon"],
+            ),
+            CatalogIngredient(
+                name="Lime",
+                notes=["sharp", "floral", "bright"],
+                top_pairings=["Cilantro", "Chili", "Coconut"],
+            ),
+            CatalogIngredient(
+                name="Yuzu",
+                notes=["mandarin", "grapefruit", "piney"],
+                top_pairings=["Soy Sauce", "Miso", "Scallops"],
+            ),
+            CatalogIngredient(
+                name="Sumac",
+                notes=["tangy", "fruity", "astringent"],
+                top_pairings=["Za'atar", "Onion", "Grilled Chicken"],
+            ),
+        ],
+    ),
+    FlavorFamily(
+        family="Herbal & Green",
+        description="Fresh, grassy, resinous, or anise-forward botanicals.",
+        ingredients=[
+            CatalogIngredient(
+                name="Basil",
+                notes=["peppery", "anise", "sweet"],
+                top_pairings=["Tomato", "Strawberry", "Mozzarella"],
+            ),
+            CatalogIngredient(
+                name="Thyme",
+                notes=["woody", "minty", "earthy"],
+                top_pairings=["Mushroom", "Lemon", "Roast Chicken"],
+            ),
+            CatalogIngredient(
+                name="Fennel",
+                notes=["anise", "crisp", "sweet"],
+                top_pairings=["Orange", "Pork", "Saffron"],
+            ),
+            CatalogIngredient(
+                name="Mint",
+                notes=["cooling", "menthol", "sweet"],
+                top_pairings=["Lamb", "Peas", "Dark Chocolate"],
+            ),
+        ],
+    ),
+    FlavorFamily(
+        family="Earthy & Umami",
+        description="Deep, savory, roasted, and fermented flavor foundations.",
+        ingredients=[
+            CatalogIngredient(
+                name="Mushroom",
+                notes=["umami", "woodsy", "meaty"],
+                top_pairings=["Thyme", "Garlic", "Parmesan"],
+            ),
+            CatalogIngredient(
+                name="Miso",
+                notes=["salty", "fermented", "nutty"],
+                top_pairings=["Eggplant", "Butter", "Ginger"],
+            ),
+            CatalogIngredient(
+                name="Black Garlic",
+                notes=["balsamic", "molasses", "savory"],
+                top_pairings=["Beef", "Truffle", "Soy Sauce"],
+            ),
+            CatalogIngredient(
+                name="Parmesan",
+                notes=["nutty", "crystalline", "umami"],
+                top_pairings=["Pear", "Balsamic", "Asparagus"],
+            ),
+        ],
+    ),
+    FlavorFamily(
+        family="Sweet & Floral",
+        description="Delicate aromatics, stone fruits, and patisserie notes.",
+        ingredients=[
+            CatalogIngredient(
+                name="Vanilla",
+                notes=["creamy", "woody", "floral"],
+                top_pairings=["Lobster", "Peach", "Espresso"],
+            ),
+            CatalogIngredient(
+                name="Rosewater",
+                notes=["floral", "perfumed", "honeyed"],
+                top_pairings=["Pistachio", "Cardamom", "Raspberry"],
+            ),
+            CatalogIngredient(
+                name="Mango",
+                notes=["tropical", "resinous", "sweet"],
+                top_pairings=["Chili", "Lime", "Cardamom"],
+            ),
+            CatalogIngredient(
+                name="Dark Chocolate",
+                notes=["bitter", "roasted", "fruity"],
+                top_pairings=["Chili", "Sea Salt", "Orange"],
+            ),
+        ],
+    ),
+    FlavorFamily(
+        family="Smoky & Pungent",
+        description="Bold heat, smoke, and sulfurous aromatics for depth.",
+        ingredients=[
+            CatalogIngredient(
+                name="Smoked Paprika",
+                notes=["smoky", "sweet", "earthy"],
+                top_pairings=["Chorizo", "Chickpeas", "Garlic"],
+            ),
+            CatalogIngredient(
+                name="Ginger",
+                notes=["zesty", "peppery", "warm"],
+                top_pairings=["Garlic", "Scallion", "Honey"],
+            ),
+            CatalogIngredient(
+                name="Chipotle",
+                notes=["smoky", "chocolatey", "hot"],
+                top_pairings=["Dark Chocolate", "Honey", "Pork"],
+            ),
+            CatalogIngredient(
+                name="Garlic",
+                notes=["pungent", "sweet-when-roasted", "savory"],
+                top_pairings=["Lemon", "Olive Oil", "Rosemary"],
+            ),
+        ],
+    ),
+]
+
+
 def _extract_json(raw: str) -> dict[str, object]:
     stripped = raw.strip()
     if stripped.startswith("```"):

@@ -60,6 +60,81 @@ interface PairBridgeResponse {
   citations: Citation[];
 }
 
+interface CatalogIngredient {
+  name: string;
+  notes: string[];
+  top_pairings: string[];
+}
+
+interface FlavorFamily {
+  family: string;
+  description: string;
+  ingredients: CatalogIngredient[];
+}
+
+const DEMO_CATALOG: FlavorFamily[] = [
+  {
+    family: "Warm & Spiced",
+    description: "Aromatic spices with sweet, woody, or peppery warmth.",
+    ingredients: [
+      { name: "Saffron", notes: ["floral", "honeyed", "earthy"], top_pairings: ["Cardamom", "Basmati Rice", "White Chocolate"] },
+      { name: "Cardamom", notes: ["citrusy", "eucalyptus", "warm"], top_pairings: ["Coffee", "Saffron", "Mango"] },
+      { name: "Cinnamon", notes: ["sweet", "woody", "clove-like"], top_pairings: ["Apple", "Lamb", "Dark Chocolate"] },
+      { name: "Cumin", notes: ["earthy", "nutty", "toasted"], top_pairings: ["Coriander", "Chickpeas", "Roasted Carrot"] },
+    ],
+  },
+  {
+    family: "Citrus & Bright",
+    description: "High-acid, zesty ingredients that lift rich or fatty dishes.",
+    ingredients: [
+      { name: "Lemon", notes: ["tart", "zesty", "floral"], top_pairings: ["Thyme", "Garlic", "Salmon"] },
+      { name: "Lime", notes: ["sharp", "floral", "bright"], top_pairings: ["Cilantro", "Chili", "Coconut"] },
+      { name: "Yuzu", notes: ["mandarin", "grapefruit", "piney"], top_pairings: ["Soy Sauce", "Miso", "Scallops"] },
+      { name: "Sumac", notes: ["tangy", "fruity", "astringent"], top_pairings: ["Za'atar", "Onion", "Grilled Chicken"] },
+    ],
+  },
+  {
+    family: "Herbal & Green",
+    description: "Fresh, grassy, resinous, or anise-forward botanicals.",
+    ingredients: [
+      { name: "Basil", notes: ["peppery", "anise", "sweet"], top_pairings: ["Tomato", "Strawberry", "Mozzarella"] },
+      { name: "Thyme", notes: ["woody", "minty", "earthy"], top_pairings: ["Mushroom", "Lemon", "Roast Chicken"] },
+      { name: "Fennel", notes: ["anise", "crisp", "sweet"], top_pairings: ["Orange", "Pork", "Saffron"] },
+      { name: "Mint", notes: ["cooling", "menthol", "sweet"], top_pairings: ["Lamb", "Peas", "Dark Chocolate"] },
+    ],
+  },
+  {
+    family: "Earthy & Umami",
+    description: "Deep, savory, roasted, and fermented flavor foundations.",
+    ingredients: [
+      { name: "Mushroom", notes: ["umami", "woodsy", "meaty"], top_pairings: ["Thyme", "Garlic", "Parmesan"] },
+      { name: "Miso", notes: ["salty", "fermented", "nutty"], top_pairings: ["Eggplant", "Butter", "Ginger"] },
+      { name: "Black Garlic", notes: ["balsamic", "molasses", "savory"], top_pairings: ["Beef", "Truffle", "Soy Sauce"] },
+      { name: "Parmesan", notes: ["nutty", "crystalline", "umami"], top_pairings: ["Pear", "Balsamic", "Asparagus"] },
+    ],
+  },
+  {
+    family: "Sweet & Floral",
+    description: "Delicate aromatics, stone fruits, and patisserie notes.",
+    ingredients: [
+      { name: "Vanilla", notes: ["creamy", "woody", "floral"], top_pairings: ["Lobster", "Peach", "Espresso"] },
+      { name: "Rosewater", notes: ["floral", "perfumed", "honeyed"], top_pairings: ["Pistachio", "Cardamom", "Raspberry"] },
+      { name: "Mango", notes: ["tropical", "resinous", "sweet"], top_pairings: ["Chili", "Lime", "Cardamom"] },
+      { name: "Dark Chocolate", notes: ["bitter", "roasted", "fruity"], top_pairings: ["Chili", "Sea Salt", "Orange"] },
+    ],
+  },
+  {
+    family: "Smoky & Pungent",
+    description: "Bold heat, smoke, and sulfurous aromatics for depth.",
+    ingredients: [
+      { name: "Smoked Paprika", notes: ["smoky", "sweet", "earthy"], top_pairings: ["Chorizo", "Chickpeas", "Garlic"] },
+      { name: "Ginger", notes: ["zesty", "peppery", "warm"], top_pairings: ["Garlic", "Scallion", "Honey"] },
+      { name: "Chipotle", notes: ["smoky", "chocolatey", "hot"], top_pairings: ["Dark Chocolate", "Honey", "Pork"] },
+      { name: "Garlic", notes: ["pungent", "savory", "roasted"], top_pairings: ["Lemon", "Olive Oil", "Rosemary"] },
+    ],
+  },
+];
+
 const DEMO_STATS: OCRStats = {
   total_pages_processed: 320,
   by_tier: { rapidocr: 294, ollama_vision: 22, text_layer: 4 },
@@ -167,6 +242,8 @@ export default function App() {
   const [pages, setPages] = useState<PageOCRResult[]>([]);
 
   // Flavor Thesaurus state
+  const [catalog, setCatalog] = useState<FlavorFamily[]>(DEMO_CATALOG);
+  const [selectedFamily, setSelectedFamily] = useState<string>("All");
   const [ingredient, setIngredient] = useState("Saffron");
   const [profile, setProfile] = useState<FlavorProfile | null>(null);
   const [pairA, setPairA] = useState("Saffron");
@@ -177,16 +254,19 @@ export default function App() {
     Promise.all([
       fetch("/api/v1/ocr/stats").then((r) => (r.ok ? r.json() : Promise.reject())),
       fetch("/api/v1/ocr/pages?limit=30").then((r) => (r.ok ? r.json() : Promise.reject())),
+      fetch("/api/v1/flavor/catalog").then((r) => (r.ok ? r.json() : Promise.reject())),
     ])
-      .then(([s, p]) => {
+      .then(([s, p, c]) => {
         setStats(s as OCRStats);
         setPages(p as PageOCRResult[]);
+        setCatalog(c as FlavorFamily[]);
         setDemoMode(false);
       })
       .catch(() => {
         setDemoMode(true);
         setStats(DEMO_STATS);
         setProfile(DEMO_PROFILE);
+        setCatalog(DEMO_CATALOG);
         setPages([
           { page_number: 1, tier_used: "text_layer", confidence: 1.0, char_count: 340, duration_ms: 4.2, fallback_triggered: false },
           { page_number: 12, tier_used: "rapidocr", confidence: 0.91, char_count: 1420, duration_ms: 612.5, fallback_triggered: false },
@@ -198,7 +278,21 @@ export default function App() {
   async function lookupFlavor(name: string) {
     setIngredient(name);
     if (demoMode) {
-      setProfile({ ...DEMO_PROFILE, ingredient: name });
+      const found = catalog.flatMap((f) => f.ingredients).find((i) => i.name.toLowerCase() === name.toLowerCase());
+      if (found) {
+        setProfile({
+          ...DEMO_PROFILE,
+          ingredient: found.name,
+          flavor_notes: found.notes,
+          classic_pairings: found.top_pairings.map((p, idx) => ({
+            ingredient: p,
+            affinity: Number((0.94 - idx * 0.04).toFixed(2)),
+            bridge: `Shared ${found.notes[0] ?? "aromatic"} notes`,
+          })),
+        });
+      } else {
+        setProfile({ ...DEMO_PROFILE, ingredient: name });
+      }
       return;
     }
     setLoading(true);
@@ -304,6 +398,62 @@ export default function App() {
 
       {tab === "thesaurus" && (
         <div className="space-y-6">
+          <section className="p-5 rounded-2xl bg-white border border-stone-200 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="text-sm font-bold">Ready-Made Segregated Flavor Directory</div>
+                <div className="text-xs text-zinc-500">
+                  Grouped by flavor family — click any ingredient to load its pairing wheel &amp; cookbook notes
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {["All", ...catalog.map((f) => f.family)].map((fam) => (
+                  <button
+                    key={fam}
+                    type="button"
+                    onClick={() => setSelectedFamily(fam)}
+                    className={`px-2.5 py-1 rounded-full text-xs font-medium border ${
+                      selectedFamily === fam
+                        ? "bg-blue-800 text-white border-blue-800"
+                        : "bg-stone-50 text-zinc-700 border-stone-200 hover:border-blue-400"
+                    }`}
+                  >
+                    {fam}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              {catalog
+                .filter((f) => selectedFamily === "All" || f.family === selectedFamily)
+                .map((fam) => (
+                  <div key={fam.family} className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+                    <div>
+                      <div className="text-xs font-bold text-blue-900 uppercase tracking-wide">{fam.family}</div>
+                      <div className="text-[11px] text-zinc-500">{fam.description}</div>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {fam.ingredients.map((item) => (
+                        <button
+                          key={item.name}
+                          type="button"
+                          onClick={() => void lookupFlavor(item.name)}
+                          className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
+                            ingredient.toLowerCase() === item.name.toLowerCase()
+                              ? "bg-blue-800 text-white border-blue-800"
+                              : "bg-white text-zinc-800 border-stone-200 hover:border-blue-500"
+                          }`}
+                        >
+                          {item.name}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+            </div>
+          </section>
+
           <section className="p-5 rounded-2xl bg-white border border-stone-200 space-y-4">
             <form
               onSubmit={(e) => {
