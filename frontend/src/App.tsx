@@ -376,6 +376,56 @@ const DEMO_CATALOG: FlavorFamily[] = [
       },
     ],
   },
+  {
+    family: "Seafood & Proteins",
+    description: "Rich, briny, and savory proteins distilled from The CookBook of Ingredients.",
+    ingredients: [
+      {
+        name: "Oysters",
+        notes: ["briny", "mineral", "sweet"],
+        top_pairings: ["Lemon", "Shallot", "Champagne"],
+        surprising: [
+          { ingredient: "Cucumber", affinity: 0.85, bridge: "Crisp green lift against saline richness" },
+          { ingredient: "Kiwifruit", affinity: 0.78, bridge: "Bright malic acidity" },
+        ],
+        substitutes: ["Clams", "Mussels"],
+        tip: "A squeeze of fresh lemon juice sharpens briny minerality without masking delicate sweetness.",
+      },
+      {
+        name: "Salmon",
+        notes: ["rich", "oily", "umami"],
+        top_pairings: ["Lemon", "Dill", "Miso"],
+        surprising: [
+          { ingredient: "Maple Syrup", affinity: 0.84, bridge: "Caramelized glaze balances rich omega fats" },
+          { ingredient: "Yuzu", affinity: 0.87, bridge: "Aromatic citrus cuts butteriness" },
+        ],
+        substitutes: ["Trout", "Arctic Char"],
+        tip: "Cure briefly with salt and sugar or glaze with white miso before high-heat roasting.",
+      },
+      {
+        name: "Smoked Haddock",
+        notes: ["smoky", "saline", "savory"],
+        top_pairings: ["Saffron", "Basmati Rice", "Egg Yolk"],
+        surprising: [
+          { ingredient: "Curry Leaf", affinity: 0.86, bridge: "Classic Kedgeree aromatic bridge" },
+          { ingredient: "Mustard", affinity: 0.82, bridge: "Sharp pungency lifts woodsmoke" },
+        ],
+        substitutes: ["Smoked Cod", "Kipper"],
+        tip: "Poach gently in milk or saffron-infused stock, then fold into spiced Kedgeree rice.",
+      },
+      {
+        name: "Duck",
+        notes: ["rich", "gamey", "savory"],
+        top_pairings: ["Orange", "Cardamom", "Thyme"],
+        surprising: [
+          { ingredient: "Cherry", affinity: 0.89, bridge: "Tart stone fruit cuts rendered fat" },
+          { ingredient: "Star Anise", affinity: 0.87, bridge: "Warm licorice aromatics echo crisp skin" },
+        ],
+        substitutes: ["Goose", "Dark-meat Chicken"],
+        tip: "Score skin without piercing meat and render slowly from a cold pan before searing.",
+      },
+    ],
+  },
 ];
 
 const DEMO_STATS: OCRStats = {
@@ -706,6 +756,7 @@ export default function App() {
       "Earthy & Umami": "Umami",
       "Sweet & Floral": "Sweet",
       "Smoky & Pungent": "Earthy",
+      "Seafood & Proteins": "Umami",
     };
     for (const name of names) {
       for (const fam of catalog) {
@@ -1230,6 +1281,32 @@ export default function App() {
 
       {tab === "thesaurus" && (
         <div className="space-y-6">
+          <section className="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div>
+              <div className="font-bold text-blue-900">Fine-Tuned Cloud Model &amp; Distilled Dataset on Hugging Face</div>
+              <div className="text-zinc-600">
+                Trained on free Google Colab T4 GPU with Unsloth QLoRA from The CookBook of Ingredients.
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <a
+                href="https://huggingface.co/melvincarassco/chef-flavor-qwen2.5-3b"
+                target="_blank"
+                rel="noreferrer"
+                className="px-3 py-1.5 rounded-lg bg-blue-800 text-white font-semibold hover:bg-blue-900"
+              >
+                Model: chef-flavor-qwen2.5-3b
+              </a>
+              <a
+                href="https://huggingface.co/datasets/melvincarassco/cookbook-flavor-dataset"
+                target="_blank"
+                rel="noreferrer"
+                className="px-3 py-1.5 rounded-lg bg-white border border-blue-300 text-blue-900 font-semibold hover:bg-blue-100"
+              >
+                Dataset: cookbook-flavor-dataset
+              </a>
+            </div>
+          </section>
 
           <section className="p-5 rounded-2xl bg-white border border-stone-200 space-y-4">
             <form

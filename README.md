@@ -27,6 +27,10 @@ cd frontend && npm install && npm run dev
 
 ## Cloud Fine-Tuning & Hugging Face Hub (Zero Local GPU Load)
 
+- **Fine-Tuned Model:** [melvincarassco/chef-flavor-qwen2.5-3b](https://huggingface.co/melvincarassco/chef-flavor-qwen2.5-3b)
+- **Distilled Dataset:** [melvincarassco/cookbook-flavor-dataset](https://huggingface.co/datasets/melvincarassco/cookbook-flavor-dataset)
+- **Gradio Space App:** [hf_space/app.py](hf_space/app.py)
+
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/melvincarassco/cookbook-ocr-rag/blob/main/notebooks/train_and_publish_hf.ipynb)
 
 1. Export already-extracted OCR pages from `cookbook_ocr_state.db` without running any local LLM:
