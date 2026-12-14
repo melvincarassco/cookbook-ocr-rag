@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from "react";
-import { BookOpen, FileScan, Send, Sparkles } from "lucide-react";
+import { BookOpen, ChefHat, FileScan, Send, Sparkles } from "lucide-react";
 
 interface Citation {
   index: number;
@@ -229,7 +229,7 @@ function FlavorWheelSvg({
 }
 
 export default function App() {
-  const [tab, setTab] = useState<"thesaurus" | "ask" | "ocr">("thesaurus");
+  const [tab, setTab] = useState<"chef" | "thesaurus" | "ask" | "ocr">("chef");
   const [demoMode, setDemoMode] = useState(false);
 
   // Ask state
@@ -368,18 +368,24 @@ export default function App() {
         <div className="flex items-center gap-2.5">
           <BookOpen className="w-5 h-5 text-blue-800" />
           <h1 className="text-lg font-bold">Flavor Thesaurus &amp; Cookbook RAG</h1>
-          {demoMode && (
+          {demoMode && tab !== "chef" && (
             <span className="text-xs px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200">
               Interactive Demo Mode
             </span>
           )}
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          <button
+            onClick={() => setTab("chef")}
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 ${tab === "chef" ? "bg-blue-800 text-white" : "bg-white border border-stone-200"}`}
+          >
+            <ChefHat className="w-3.5 h-3.5" /> Chef&apos;s Flavor Guide
+          </button>
           <button
             onClick={() => setTab("thesaurus")}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium ${tab === "thesaurus" ? "bg-blue-800 text-white" : "bg-white border border-stone-200"}`}
           >
-            Flavor Thesaurus
+            AI Pairing Lab
           </button>
           <button
             onClick={() => setTab("ask")}
@@ -391,20 +397,20 @@ export default function App() {
             onClick={() => setTab("ocr")}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium ${tab === "ocr" ? "bg-blue-800 text-white" : "bg-white border border-stone-200"}`}
           >
-            OCR Fallback Inspector
+            OCR Inspector
           </button>
         </div>
       </header>
 
-      {tab === "thesaurus" && (
+      {tab === "chef" && (
         <div className="space-y-6">
           <section className="p-5 rounded-2xl bg-white border border-stone-200 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div className="text-sm font-bold">Ready-Made Segregated Flavor Directory</div>
-                <div className="text-xs text-zinc-500">
-                  Grouped by flavor family — click any ingredient to load its pairing wheel &amp; cookbook notes
-                </div>
+                <h2 className="text-base font-bold text-stone-900">Chef&apos;s Flavor Directory</h2>
+                <p className="text-xs text-zinc-500">
+                  Browse ingredients by flavor family and click any ingredient to discover classic and unexpected pairings.
+                </p>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {["All", ...catalog.map((f) => f.family)].map((fam) => (
@@ -453,6 +459,90 @@ export default function App() {
                 ))}
             </div>
           </section>
+
+          <section className="p-5 rounded-2xl bg-white border border-stone-200 space-y-4">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void lookupFlavor(ingredient);
+              }}
+              className="flex gap-2"
+            >
+              <input
+                className="flex-1 px-3 py-2 rounded-lg border border-stone-300 text-sm"
+                placeholder="Search an ingredient to spark a new dish (e.g. Saffron, Cardamom, Fennel, Mango)..."
+                value={ingredient}
+                onChange={(e) => setIngredient(e.target.value)}
+              />
+              <button
+                type="submit"
+                disabled={loading}
+                className="px-4 py-2 rounded-lg bg-blue-800 text-white text-sm font-semibold inline-flex items-center gap-1.5"
+              >
+                <Sparkles className="w-4 h-4" /> {loading ? "Loading..." : "Explore Flavor"}
+              </button>
+            </form>
+
+            {profile && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+                <div className="space-y-3">
+                  <div>
+                    <div className="text-xs font-semibold text-zinc-500 uppercase">Flavor Notes</div>
+                    <div className="flex flex-wrap gap-1.5 mt-1.5">
+                      {profile.flavor_notes.map((n) => (
+                        <span key={n} className="px-2.5 py-1 rounded-full bg-blue-50 text-blue-800 text-xs font-medium border border-blue-200">
+                          {n}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="text-xs font-semibold text-zinc-500 uppercase">Classic Pairings</div>
+                    <ul className="mt-1 space-y-1 text-xs">
+                      {profile.classic_pairings.map((p) => (
+                        <li key={p.ingredient}>
+                          <strong>{p.ingredient}</strong> ({Math.round(p.affinity * 100)}%) — {p.bridge}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div>
+                    <div className="text-xs font-semibold text-amber-700 uppercase">Surprising Pairings</div>
+                    <ul className="mt-1 space-y-1 text-xs">
+                      {profile.surprising_pairings.map((p) => (
+                        <li key={p.ingredient}>
+                          <strong>{p.ingredient}</strong> ({Math.round(p.affinity * 100)}%) — {p.bridge}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
+                    <strong>Chef&apos;s Tip:</strong> {profile.culinary_tip}
+                    {profile.substitutes.length > 0 && (
+                      <div className="mt-1 text-zinc-600">
+                        <strong>Substitutes:</strong> {profile.substitutes.join(", ")}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <div>
+                  <div className="text-xs font-semibold text-zinc-500 uppercase mb-2">
+                    Interactive Pairing Wheel (click any ingredient)
+                  </div>
+                  <FlavorWheelSvg profile={profile} onSelectIngredient={(n) => void lookupFlavor(n)} />
+                </div>
+              </div>
+            )}
+          </section>
+        </div>
+      )}
+
+      {tab === "thesaurus" && (
+        <div className="space-y-6">
 
           <section className="p-5 rounded-2xl bg-white border border-stone-200 space-y-4">
             <form
