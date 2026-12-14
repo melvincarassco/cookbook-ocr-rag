@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, Query, Request
 from pydantic import BaseModel, Field
 
 from backend.app.core.schemas import OCRStats, PageOCRResult, QueryResponse
+from backend.app.flavor.service import FlavorProfile, FlavorThesaurusService, PairBridgeResponse
 from backend.app.ocr.checkpoint_store import OCRCheckpointStore
 from backend.app.rag.pipeline import CookbookService
 
@@ -15,8 +16,21 @@ class QueryRequest(BaseModel):
     query: str = Field(..., min_length=1, max_length=1500)
 
 
+class FlavorProfileRequest(BaseModel):
+    ingredient: str = Field(..., min_length=1, max_length=120)
+
+
+class PairBridgeRequest(BaseModel):
+    ingredient_a: str = Field(..., min_length=1, max_length=120)
+    ingredient_b: str = Field(..., min_length=1, max_length=120)
+
+
 def get_service(request: Request) -> CookbookService:
     return request.app.state.service  # type: ignore[no-any-return]
+
+
+def get_flavor_service(request: Request) -> FlavorThesaurusService:
+    return request.app.state.flavor_service  # type: ignore[no-any-return]
 
 
 def get_checkpoints(request: Request) -> OCRCheckpointStore:
@@ -55,6 +69,22 @@ async def query_cookbook(
     service: Annotated[CookbookService, Depends(get_service)],
 ) -> QueryResponse:
     return await service.query(payload.query)
+
+
+@router.post("/api/v1/flavor/profile", response_model=FlavorProfile)
+async def flavor_profile(
+    payload: FlavorProfileRequest,
+    flavor: Annotated[FlavorThesaurusService, Depends(get_flavor_service)],
+) -> FlavorProfile:
+    return await flavor.get_profile(payload.ingredient)
+
+
+@router.post("/api/v1/flavor/pair", response_model=PairBridgeResponse)
+async def flavor_pair(
+    payload: PairBridgeRequest,
+    flavor: Annotated[FlavorThesaurusService, Depends(get_flavor_service)],
+) -> PairBridgeResponse:
+    return await flavor.check_pairing(payload.ingredient_a, payload.ingredient_b)
 
 
 def default_pdf_name(pdf_path: str) -> str:
