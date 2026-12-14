@@ -24,6 +24,7 @@ class QueryRequest(BaseModel):
 
 class FlavorProfileRequest(BaseModel):
     ingredient: str = Field(..., min_length=1, max_length=120)
+    deep_analyze: bool = False
 
 
 class PairBridgeRequest(BaseModel):
@@ -87,7 +88,9 @@ async def flavor_profile(
     payload: FlavorProfileRequest,
     flavor: Annotated[FlavorThesaurusService, Depends(get_flavor_service)],
 ) -> FlavorProfile:
-    return await flavor.get_profile(payload.ingredient)
+    return await flavor.get_profile(
+        payload.ingredient, deep_analyze=payload.deep_analyze
+    )
 
 
 @router.post("/api/v1/flavor/pair", response_model=PairBridgeResponse)

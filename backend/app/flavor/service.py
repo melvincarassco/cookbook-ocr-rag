@@ -1,4 +1,6 @@
 import json
+import sqlite3
+from pathlib import Path
 
 from pydantic import BaseModel, Field
 
@@ -254,7 +256,7 @@ def _extract_json(raw: str) -> dict[str, object]:
 
 
 class FlavorThesaurusService:
-    """Extracts structured flavor profiles and ingredient pairing bridges from Qdrant."""
+    """Extracts and caches flavor profiles and pairing bridges from Qdrant + Catalog."""
 
     def __init__(
         self,
@@ -262,11 +264,49 @@ class FlavorThesaurusService:
         vector_store: CookbookVectorStore,
         llm: ChatLLMProtocol,
         top_k: int = 6,
+        cache_db_path: str = ":memory:",
     ) -> None:
         self._embedder = embedder
         self._store = vector_store
         self._llm = llm
         self._top_k = top_k
+        if cache_db_path != ":memory:":
+            Path(cache_db_path).parent.mkdir(parents=True, exist_ok=True)
+        self._cache_conn = sqlite3.connect(cache_db_path, check_same_thread=False)
+        with self._cache_conn:
+            self._cache_conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS flavor_cache (
+                    cache_key TEXT PRIMARY KEY,
+                    payload_json TEXT NOT NULL
+                )
+                """
+            )
+
+    def _get_cached(self, key: str) -> str | None:
+        row = self._cache_conn.execute(
+            "SELECT payload_json FROM flavor_cache WHERE cache_key = ?", (key.lower(),)
+        ).fetchone()
+        return str(row[0]) if row else None
+
+    def _set_cached(self, key: str, payload_json: str) -> None:
+        with self._cache_conn:
+            self._cache_conn.execute(
+                """
+                INSERT INTO flavor_cache (cache_key, payload_json)
+                VALUES (?, ?)
+                ON CONFLICT(cache_key) DO UPDATE SET payload_json = excluded.payload_json
+                """,
+                (key.lower(), payload_json),
+            )
+
+    def _catalog_lookup(self, ingredient: str) -> tuple[FlavorFamily, CatalogIngredient] | None:
+        target = ingredient.strip().lower()
+        for fam in FLAVOR_CATALOG:
+            for item in fam.ingredients:
+                if item.name.lower() == target:
+                    return fam, item
+        return None
 
     def _retrieve_context(self, query: str) -> tuple[str, list[Citation]]:
         q_dense = self._embedder.embed_dense([query])[0]
@@ -292,11 +332,40 @@ class FlavorThesaurusService:
             )
         return "\n\n---\n\n".join(blocks), citations
 
-    async def get_profile(self, ingredient: str) -> FlavorProfile:
+    async def get_profile(
+        self, ingredient: str, deep_analyze: bool = False
+    ) -> FlavorProfile:
         cleaned = ingredient.strip()
+        cache_key = f"profile:{cleaned}:{'deep' if deep_analyze else 'fast'}"
+        if (cached := self._get_cached(cache_key)) is not None:
+            return FlavorProfile.model_validate_json(cached)
+
         ctx, citations = self._retrieve_context(
             f"{cleaned} flavor profile pairings substitutes cooking"
         )
+
+        # Fast path: return instant catalog + Qdrant citations without invoking Ollama
+        if not deep_analyze and (match := self._catalog_lookup(cleaned)) is not None:
+            fam, item = match
+            profile = FlavorProfile(
+                ingredient=item.name,
+                flavor_notes=item.notes,
+                classic_pairings=[
+                    PairingItem(
+                        ingredient=p,
+                        affinity=round(0.95 - idx * 0.04, 2),
+                        bridge=f"{fam.family} · shares {item.notes[0]} notes",
+                    )
+                    for idx, p in enumerate(item.top_pairings)
+                ],
+                surprising_pairings=[],
+                substitutes=[],
+                culinary_tip=fam.description,
+                citations=citations,
+            )
+            self._set_cached(cache_key, profile.model_dump_json())
+            return profile
+
         if not ctx:
             return FlavorProfile(
                 ingredient=cleaned,
@@ -313,7 +382,9 @@ class FlavorThesaurusService:
             data["citations"] = [c.model_dump() for c in citations]
             if not data.get("ingredient"):
                 data["ingredient"] = cleaned
-            return FlavorProfile.model_validate(data)
+            profile = FlavorProfile.model_validate(data)
+            self._set_cached(cache_key, profile.model_dump_json())
+            return profile
         except Exception:
             return FlavorProfile(
                 ingredient=cleaned,
@@ -324,6 +395,10 @@ class FlavorThesaurusService:
     async def check_pairing(self, ingredient_a: str, ingredient_b: str) -> PairBridgeResponse:
         a = ingredient_a.strip()
         b = ingredient_b.strip()
+        pair_key = f"pair:{min(a.lower(), b.lower())}:{max(a.lower(), b.lower())}"
+        if (cached := self._get_cached(pair_key)) is not None:
+            return PairBridgeResponse.model_validate_json(cached)
+
         ctx, citations = self._retrieve_context(f"{a} and {b} flavor pairing")
         if not ctx:
             return PairBridgeResponse(
@@ -344,7 +419,9 @@ class FlavorThesaurusService:
             data["citations"] = [c.model_dump() for c in citations]
             data.setdefault("ingredient_a", a)
             data.setdefault("ingredient_b", b)
-            return PairBridgeResponse.model_validate(data)
+            resp = PairBridgeResponse.model_validate(data)
+            self._set_cached(pair_key, resp.model_dump_json())
+            return resp
         except Exception:
             return PairBridgeResponse(
                 ingredient_a=a,

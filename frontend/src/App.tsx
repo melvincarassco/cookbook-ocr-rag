@@ -275,7 +275,7 @@ export default function App() {
       });
   }, []);
 
-  async function lookupFlavor(name: string) {
+  async function lookupFlavor(name: string, deepAnalyze = false) {
     setIngredient(name);
     if (demoMode) {
       const found = catalog.flatMap((f) => f.ingredients).find((i) => i.name.toLowerCase() === name.toLowerCase());
@@ -300,7 +300,7 @@ export default function App() {
       const res = await fetch("/api/v1/flavor/profile", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ingredient: name }),
+        body: JSON.stringify({ ingredient: name, deep_analyze: deepAnalyze }),
       });
       setProfile((await res.json()) as FlavorProfile);
     } finally {
@@ -473,7 +473,15 @@ export default function App() {
                 disabled={loading}
                 className="px-4 py-2 rounded-lg bg-blue-800 text-white text-sm font-semibold inline-flex items-center gap-1.5"
               >
-                <Sparkles className="w-4 h-4" /> {loading ? "Analyzing..." : "Explore Flavor"}
+                <Sparkles className="w-4 h-4" /> {loading ? "Loading..." : "Instant Lookup"}
+              </button>
+              <button
+                type="button"
+                disabled={loading}
+                onClick={() => void lookupFlavor(ingredient, true)}
+                className="px-3 py-2 rounded-lg border border-blue-800 text-blue-800 text-xs font-semibold hover:bg-blue-50"
+              >
+                Deep AI (Ollama)
               </button>
             </form>
 

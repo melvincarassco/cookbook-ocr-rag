@@ -31,6 +31,7 @@ def create_app(
                 embedder=svc._embedder,
                 vector_store=svc._store,
                 llm=svc._llm,
+                cache_db_path=cfg.state_db,
             )
         else:
             if cfg.qdrant_in_memory:
@@ -59,6 +60,7 @@ def create_app(
                 embedder=embedder,
                 vector_store=vstore,
                 llm=llm,
+                cache_db_path=cfg.state_db,
             )
         target.state.checkpoints = cp
         target.state.service = svc

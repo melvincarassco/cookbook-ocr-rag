@@ -87,7 +87,16 @@ def test_flavor_thesaurus_profile_and_pair_endpoints(tmp_path: Path) -> None:
     assert client.get("/api/v1/flavor/catalog").status_code == 200
     assert len(client.get("/api/v1/flavor/catalog").json()) == 6
 
-    prof = client.post("/api/v1/flavor/profile", json={"ingredient": "Saffron"})
+    # Fast path uses catalog + Qdrant citations without calling LLM
+    fast = client.post("/api/v1/flavor/profile", json={"ingredient": "Saffron"})
+    assert fast.status_code == 200
+    assert fast.json()["ingredient"] == "Saffron"
+    assert "floral" in fast.json()["flavor_notes"]
+
+    # Deep analyze path invokes LLM and caches in SQLite
+    prof = client.post(
+        "/api/v1/flavor/profile", json={"ingredient": "Saffron", "deep_analyze": True}
+    )
     assert prof.status_code == 200
     body = prof.json()
     assert body["ingredient"] == "Saffron"
