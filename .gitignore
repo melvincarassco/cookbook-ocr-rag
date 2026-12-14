@@ -19,3 +19,4 @@ qdrant_storage/
 .fastembed_cache/
 node_modules/
 frontend/dist/
+data/

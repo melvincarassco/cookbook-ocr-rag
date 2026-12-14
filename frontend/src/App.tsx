@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from "react";
-import { BookOpen, ChefHat, FileScan, Flame, Plus, Send, Shuffle, Sparkles, X } from "lucide-react";
+import { BookOpen, Check, ChefHat, FileScan, Flame, Link2, Plus, Send, Shuffle, Sparkles, X } from "lucide-react";
 
 interface Citation {
   index: number;
@@ -531,8 +531,28 @@ export default function App() {
   const [pairResult, setPairResult] = useState<PairBridgeResponse | null>(null);
 
   // Chef Dish Builder state
-  const [dishPalette, setDishPalette] = useState<string[]>(["Saffron", "Fennel", "Lemon"]);
+  const [dishPalette, setDishPalette] = useState<string[]>(() => {
+    const param = new URLSearchParams(window.location.search).get("ingredients");
+    if (param) {
+      const parsed = param.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 5);
+      if (parsed.length > 0) return parsed;
+    }
+    return ["Saffron", "Fennel", "Lemon"];
+  });
   const [dishMethod, setDishMethod] = useState<"Roast" | "Braise" | "Crudo" | "Pastry" | "Broth">("Braise");
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (dishPalette.length > 0) {
+      params.set("ingredients", dishPalette.join(","));
+    } else {
+      params.delete("ingredients");
+    }
+    const qs = params.toString();
+    const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    window.history.replaceState(null, "", nextUrl);
+  }, [dishPalette]);
 
   useEffect(() => {
     Promise.all([
@@ -662,6 +682,53 @@ export default function App() {
     } finally {
       setLoading(false);
     }
+  }
+
+  function copyShareLink() {
+    void navigator.clipboard?.writeText(window.location.href);
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 1800);
+  }
+
+  function computeSensoryProfile(names: string[]) {
+    const scores: Record<string, number> = {
+      Sweet: 2,
+      Bright: 2,
+      Earthy: 2,
+      Spice: 2,
+      Herbal: 2,
+      Umami: 2,
+    };
+    const familyBoost: Record<string, keyof typeof scores> = {
+      "Warm & Spiced": "Spice",
+      "Citrus & Bright": "Bright",
+      "Herbal & Green": "Herbal",
+      "Earthy & Umami": "Umami",
+      "Sweet & Floral": "Sweet",
+      "Smoky & Pungent": "Earthy",
+    };
+    for (const name of names) {
+      for (const fam of catalog) {
+        const match = fam.ingredients.find((i) => i.name.toLowerCase() === name.toLowerCase());
+        if (match) {
+          const axis = familyBoost[fam.family];
+          if (axis) scores[axis] = Math.min(10, scores[axis] + 3.5);
+          if (match.notes.some((n) => ["sweet", "honeyed", "fruity", "tropical"].includes(n))) {
+            scores.Sweet = Math.min(10, scores.Sweet + 2.5);
+          }
+          if (match.notes.some((n) => ["tart", "zesty", "sharp", "tangy"].includes(n))) {
+            scores.Bright = Math.min(10, scores.Bright + 2.5);
+          }
+          if (match.notes.some((n) => ["earthy", "woody", "woodsy", "smoky"].includes(n))) {
+            scores.Earthy = Math.min(10, scores.Earthy + 2.5);
+          }
+        }
+      }
+    }
+    return Object.entries(scores).map(([label, value]) => ({
+      label,
+      value: Number(value.toFixed(1)),
+    }));
   }
 
   function toggleDishIngredient(name: string) {
@@ -794,6 +861,14 @@ export default function App() {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
+                  onClick={copyShareLink}
+                  className="px-3 py-1.5 rounded-lg bg-white border border-stone-300 hover:border-blue-500 text-xs font-semibold inline-flex items-center gap-1.5"
+                >
+                  {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Link2 className="w-3.5 h-3.5 text-blue-800" />}
+                  {copiedLink ? "Copied Link" : "Share Dish"}
+                </button>
+                <button
+                  type="button"
                   onClick={randomizeDish}
                   className="px-3 py-1.5 rounded-lg bg-white border border-stone-300 hover:border-blue-500 text-xs font-semibold inline-flex items-center gap-1.5"
                 >
@@ -880,6 +955,30 @@ export default function App() {
                 <div className="text-[11px] text-amber-700 font-medium">{dishAnalysis.hint}</div>
               </div>
             </div>
+
+            {dishPalette.length > 0 && (
+              <div className="p-3 rounded-xl bg-white border border-stone-200 space-y-2">
+                <div className="text-[11px] font-semibold text-zinc-500 uppercase">
+                  On the Tongue: Sensory Balance (0-10)
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
+                  {computeSensoryProfile(dishPalette).map((axis) => (
+                    <div key={axis.label} className="space-y-1">
+                      <div className="flex justify-between text-[11px]">
+                        <span className="font-medium text-stone-700">{axis.label}</span>
+                        <span className="font-mono text-zinc-500">{axis.value}</span>
+                      </div>
+                      <div className="h-1.5 rounded-full bg-stone-100 overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-blue-800 transition-all"
+                          style={{ width: `${Math.min(100, axis.value * 10)}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </section>
 
           <section className="p-5 rounded-2xl bg-white border border-stone-200 space-y-4">
@@ -1026,56 +1125,80 @@ export default function App() {
                   </div>
 
                   <div>
-                    <div className="text-xs font-semibold text-zinc-500 uppercase">Classic Pairings</div>
-                    <ul className="mt-1 space-y-1.5 text-xs">
-                      {profile.classic_pairings.map((p) => (
-                        <li key={p.ingredient} className="flex items-center justify-between gap-2">
-                          <span>
+                    <div className="text-xs font-semibold text-zinc-500 uppercase">
+                      Classic Pairings (Score / 10)
+                    </div>
+                    <ul className="mt-1.5 space-y-2 text-xs">
+                      {profile.classic_pairings.map((p) => {
+                        const score10 = (p.affinity * 10).toFixed(1);
+                        const kitchenFreq = Math.min(9.9, p.affinity * 10 + 0.3).toFixed(1);
+                        return (
+                          <li key={p.ingredient} className="p-2 rounded-lg bg-stone-50 border border-stone-200 flex items-center justify-between gap-2">
+                            <div className="space-y-0.5">
+                              <div className="flex items-center gap-2">
+                                <button
+                                  type="button"
+                                  onClick={() => void lookupFlavor(p.ingredient)}
+                                  className="font-bold text-blue-900 hover:underline"
+                                >
+                                  {p.ingredient}
+                                </button>
+                                <span className="px-1.5 py-0.5 rounded bg-blue-800 text-white font-mono text-[10px] font-semibold">
+                                  {score10}/10
+                                </span>
+                                <span className="text-[10px] text-zinc-500">
+                                  Aroma {score10} · Kitchen {kitchenFreq}
+                                </span>
+                              </div>
+                              <div className="text-[11px] text-zinc-600">{p.bridge}</div>
+                            </div>
                             <button
                               type="button"
-                              onClick={() => void lookupFlavor(p.ingredient)}
-                              className="font-bold text-blue-900 hover:underline"
+                              onClick={() => toggleDishIngredient(p.ingredient)}
+                              className="px-2 py-1 rounded bg-white border border-stone-200 hover:border-blue-500 text-[11px] font-medium shrink-0"
                             >
-                              {p.ingredient}
-                            </button>{" "}
-                            ({Math.round(p.affinity * 100)}%) — {p.bridge}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => toggleDishIngredient(p.ingredient)}
-                            className="px-2 py-0.5 rounded border border-stone-200 hover:border-blue-500 text-[11px] shrink-0"
-                          >
-                            + Dish
-                          </button>
-                        </li>
-                      ))}
+                              + Dish
+                            </button>
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
 
                   <div>
-                    <div className="text-xs font-semibold text-amber-700 uppercase">Surprising Pairings</div>
-                    <ul className="mt-1 space-y-1.5 text-xs">
-                      {profile.surprising_pairings.map((p) => (
-                        <li key={p.ingredient} className="flex items-center justify-between gap-2">
-                          <span>
+                    <div className="text-xs font-semibold text-amber-700 uppercase">
+                      Surprising Pairings (Score / 10)
+                    </div>
+                    <ul className="mt-1.5 space-y-2 text-xs">
+                      {profile.surprising_pairings.map((p) => {
+                        const score10 = (p.affinity * 10).toFixed(1);
+                        return (
+                          <li key={p.ingredient} className="p-2 rounded-lg bg-amber-50/40 border border-amber-200/70 flex items-center justify-between gap-2">
+                            <div className="space-y-0.5">
+                              <div className="flex items-center gap-2">
+                                <button
+                                  type="button"
+                                  onClick={() => void lookupFlavor(p.ingredient)}
+                                  className="font-bold text-amber-800 hover:underline"
+                                >
+                                  {p.ingredient}
+                                </button>
+                                <span className="px-1.5 py-0.5 rounded bg-amber-600 text-white font-mono text-[10px] font-semibold">
+                                  {score10}/10
+                                </span>
+                              </div>
+                              <div className="text-[11px] text-zinc-600">{p.bridge}</div>
+                            </div>
                             <button
                               type="button"
-                              onClick={() => void lookupFlavor(p.ingredient)}
-                              className="font-bold text-amber-800 hover:underline"
+                              onClick={() => toggleDishIngredient(p.ingredient)}
+                              className="px-2 py-1 rounded bg-white border border-stone-200 hover:border-amber-500 text-[11px] font-medium shrink-0"
                             >
-                              {p.ingredient}
-                            </button>{" "}
-                            ({Math.round(p.affinity * 100)}%) — {p.bridge}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => toggleDishIngredient(p.ingredient)}
-                            className="px-2 py-0.5 rounded border border-stone-200 hover:border-amber-500 text-[11px] shrink-0"
-                          >
-                            + Dish
-                          </button>
-                        </li>
-                      ))}
+                              + Dish
+                            </button>
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
 

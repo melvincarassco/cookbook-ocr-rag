@@ -32,6 +32,7 @@ dev = [
 [project.scripts]
 cookbook-ingest = "backend.app.cli:app"
 cookbook-api = "backend.app.api.main:run"
+cookbook-export = "backend.app.ocr.exporter:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -43,6 +44,7 @@ packages = ["backend"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+extend-exclude = ["notebooks"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
