@@ -26,11 +26,12 @@ def create_app(
         if service is not None:
             svc = service
         else:
-            q_client = (
-                QdrantClient(":memory:")
-                if cfg.qdrant_in_memory
-                else QdrantClient(path=cfg.qdrant_path)
-            )
+            if cfg.qdrant_in_memory:
+                q_client = QdrantClient(":memory:")
+            elif cfg.qdrant_url:
+                q_client = QdrantClient(url=cfg.qdrant_url)
+            else:
+                q_client = QdrantClient(path=cfg.qdrant_path)
             svc = CookbookService(
                 settings=cfg,
                 ocr_pipeline=MultiTierOCRPipeline(settings=cfg),

@@ -29,11 +29,12 @@ def ingest(
 
     settings = get_settings()
     store_db = OCRCheckpointStore(db_path=settings.state_db)
-    q_client = (
-        QdrantClient(":memory:")
-        if settings.qdrant_in_memory
-        else QdrantClient(path=settings.qdrant_path)
-    )
+    if settings.qdrant_in_memory:
+        q_client = QdrantClient(":memory:")
+    elif settings.qdrant_url:
+        q_client = QdrantClient(url=settings.qdrant_url)
+    else:
+        q_client = QdrantClient(path=settings.qdrant_path)
     service = CookbookService(
         settings=settings,
         ocr_pipeline=MultiTierOCRPipeline(settings=settings),

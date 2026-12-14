@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     pdf_path: str = "/Users/melvin.carassco/LEARN/TheCookBookofIngredients.pdf"
     state_db: str = "cookbook_ocr_state.db"
     qdrant_path: str = "qdrant_storage"
+    qdrant_url: str | None = None
     qdrant_in_memory: bool = False
     collection: str = "cookbook_ingredients"
 
