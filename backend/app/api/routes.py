@@ -1,0 +1,61 @@
+from pathlib import Path
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, Query, Request
+from pydantic import BaseModel, Field
+
+from backend.app.core.schemas import OCRStats, PageOCRResult, QueryResponse
+from backend.app.ocr.checkpoint_store import OCRCheckpointStore
+from backend.app.rag.pipeline import CookbookService
+
+router = APIRouter()
+
+
+class QueryRequest(BaseModel):
+    query: str = Field(..., min_length=1, max_length=1500)
+
+
+def get_service(request: Request) -> CookbookService:
+    return request.app.state.service  # type: ignore[no-any-return]
+
+
+def get_checkpoints(request: Request) -> OCRCheckpointStore:
+    return request.app.state.checkpoints  # type: ignore[no-any-return]
+
+
+def get_pdf_name(request: Request) -> str:
+    return str(request.app.state.pdf_name)
+
+
+@router.get("/healthz")
+async def healthz() -> dict[str, str]:
+    return {"status": "ok"}
+
+
+@router.get("/api/v1/ocr/stats", response_model=OCRStats)
+async def ocr_stats(
+    checkpoints: Annotated[OCRCheckpointStore, Depends(get_checkpoints)],
+    pdf_name: Annotated[str, Depends(get_pdf_name)],
+) -> OCRStats:
+    return checkpoints.stats(pdf_name)
+
+
+@router.get("/api/v1/ocr/pages", response_model=list[PageOCRResult])
+async def ocr_pages(
+    checkpoints: Annotated[OCRCheckpointStore, Depends(get_checkpoints)],
+    pdf_name: Annotated[str, Depends(get_pdf_name)],
+    limit: int = Query(default=50, ge=1, le=400),
+) -> list[PageOCRResult]:
+    return checkpoints.list_pages(pdf_name, limit=limit)
+
+
+@router.post("/api/v1/query", response_model=QueryResponse)
+async def query_cookbook(
+    payload: QueryRequest,
+    service: Annotated[CookbookService, Depends(get_service)],
+) -> QueryResponse:
+    return await service.query(payload.query)
+
+
+def default_pdf_name(pdf_path: str) -> str:
+    return Path(pdf_path).name
