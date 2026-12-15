@@ -35,6 +35,7 @@ export interface CatalogIngredient {
   surprising?: PairingItem[];
   substitutes?: string[];
   tip?: string;
+  dish_ideas?: string[];
 }
 
 export interface FlavorFamily {
@@ -358,6 +359,12 @@ export function buildSmartIngredientProfile(
       : fallback.citations;
 
   if (found) {
+    const classicPairNames = found.item.top_pairings;
+    const defaultDishes = [
+      `${found.item.name} & ${classicPairNames[0] ?? "Herb"} ${found.family === "Sweet & Floral" ? "Tart or Galette" : "Pan Roast"}`,
+      `${found.item.name}-infused ${classicPairNames[1] ?? "Citrus"} Glaze or Reduction`,
+      `Warm ${found.item.name} & ${found.item.surprising?.[0]?.ingredient ?? classicPairNames[2] ?? "Aromatic"} Tasting Plate`,
+    ];
     return {
       ingredient: found.item.name,
       flavor_notes: found.item.notes,
@@ -369,13 +376,20 @@ export function buildSmartIngredientProfile(
       surprising_pairings: found.item.surprising ?? fallback.surprising_pairings,
       substitutes: found.item.substitutes ?? fallback.substitutes,
       culinary_tip: found.item.tip ?? fallback.culinary_tip,
+      dish_ideas: found.item.dish_ideas ?? defaultDishes,
       citations,
     };
   }
 
   if (matches.length > 0) {
     const subLesson = matches.find((m) => m.category === "Substitutes");
+    const dishLesson = matches.find((m) => m.category === "Classic Dishes");
     const tipLesson = matches.find((m) => m.category === "Prep & Technique") ?? matches[0];
+    const dishIdeas = [
+      ...(dishLesson ? [`${dishLesson.answer} (Cookbook p.${dishLesson.page})`] : []),
+      `Pan-seared or roasted ${name} with lemon, butter, and fresh parsley`,
+      `Slow-simmered ${name} broth or casserole with garlic and aromatics`,
+    ];
     return {
       ingredient: name,
       flavor_notes: ["cookbook-verified", "savory", "balanced"],
@@ -390,6 +404,7 @@ export function buildSmartIngredientProfile(
       ],
       substitutes: subLesson ? [subLesson.answer.slice(0, 90) + (subLesson.answer.length > 90 ? "..." : "")] : [],
       culinary_tip: `${tipLesson.answer} (Cookbook p.${tipLesson.page})`,
+      dish_ideas: dishIdeas,
       citations,
     };
   }
@@ -408,6 +423,11 @@ export function buildSmartIngredientProfile(
     ],
     substitutes: [],
     culinary_tip: `Pair ${name} with a contrasting bright acid or toasted spice to make its aromatics pop.`,
+    dish_ideas: [
+      `Roasted or glazed ${name} finished with fresh lemon zest and thyme`,
+      `${name} & honey-butter reduction over grilled flatbread or grain bowl`,
+      `Bright ${name} & herb salad with toasted nuts and olive oil`,
+    ],
     citations,
   };
 }
@@ -452,5 +472,122 @@ export function getSafeDietarySubstitute(ingredientName: string): string {
   if (DAIRY_ITEMS.has(n)) return "Extra-Virgin Olive Oil, Coconut Cream, or Cashew Cream";
   return "Herb or Mushroom umami base";
 }
+
+function editDistance(a: string, b: string): number {
+  const m = a.length;
+  const n = b.length;
+  const dp: number[][] = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      dp[i][j] =
+        a[i - 1] === b[j - 1]
+          ? dp[i - 1][j - 1]
+          : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+    }
+  }
+  return dp[m][n];
+}
+
+export function findClosestCatalogIngredient(query: string, catalog: FlavorFamily[]): string | null {
+  const q = query.trim().toLowerCase();
+  if (q.length < 3) return null;
+  let best: { name: string; dist: number } | null = null;
+  for (const fam of catalog) {
+    for (const item of fam.ingredients) {
+      const nameLower = item.name.toLowerCase();
+      if (nameLower.includes(q) || q.includes(nameLower)) return item.name;
+      const dist = editDistance(q, nameLower);
+      if (dist <= 3 && (!best || dist < best.dist)) {
+        best = { name: item.name, dist };
+      }
+    }
+  }
+  return best?.name ?? null;
+}
+
+export interface RecipeSuggestion {
+  title: string;
+  style: string;
+  description: string;
+  source?: string;
+}
+
+export function suggestRecipesForDish(
+  ingredients: string[],
+  method: "Roast" | "Braise" | "Crudo" | "Pastry" | "Broth",
+  catalog: FlavorFamily[]
+): RecipeSuggestion[] {
+  if (ingredients.length === 0) return [];
+
+  const list = ingredients.join(", ");
+  const lead = ingredients[0];
+  const partner = ingredients[1] ?? "Fresh Herbs";
+  const accent = ingredients[2] ?? "Lemon Zest";
+
+  const suggestions: RecipeSuggestion[] = [];
+
+  // 1. Check if any cookbook Classic Dishes lessons match the selected ingredients
+  const { matches } = searchTrainedLessons(ingredients.join(" "), 5);
+  const dishLessons = matches.filter((m) => m.category === "Classic Dishes");
+  for (const dl of dishLessons.slice(0, 1)) {
+    suggestions.push({
+      title: `Cookbook Classic: ${lead} Specialty`,
+      style: "Cookbook Recipe",
+      description: dl.answer,
+      source: `Page ${dl.page}`,
+    });
+  }
+
+  // 2. Method-focused primary recipe
+  const methodTemplates: Record<typeof method, { title: string; description: string }> = {
+    Roast: {
+      title: `Caramelized ${lead} & ${partner} Sheet-Pan Roast`,
+      description: `High-heat roast ${lead} and ${partner} to concentrate natural sweetness, then finish off-heat with ${accent} for brightness.`,
+    },
+    Braise: {
+      title: `Slow-Braised ${lead} in ${partner} & ${accent} Jus`,
+      description: `Simmer ${lead} gently with ${partner} until tender and glossy; brighten the reduced pan sauce with ${accent} right before plating.`,
+    },
+    Crudo: {
+      title: `Chilled ${lead} Crudo with ${partner} & ${accent}`,
+      description: `Slice ${lead} thin, dress with cold-pressed oil, ${partner}, and crisp ${accent} so clean aromatics shine without heat.`,
+    },
+    Pastry: {
+      title: `${lead}, ${partner} & ${accent} Galette or Tart`,
+      description: `Fold ${lead} with ${partner} in a flaky butter crust or warm custard, using ${accent} to cut richness.`,
+    },
+    Broth: {
+      title: `Aromatic ${lead} & ${partner} Infused Broth`,
+      description: `Steep ${lead} and ${partner} in a clear, gentle simmer for 20 minutes, finishing bowls with fresh ${accent}.`,
+    },
+  };
+  suggestions.push({
+    title: methodTemplates[method].title,
+    style: method,
+    description: methodTemplates[method].description,
+  });
+
+  // 3. Check catalog dish_ideas for lead ingredient
+  const leadEntry = findCatalogEntry(lead, catalog);
+  if (leadEntry?.item.dish_ideas && leadEntry.item.dish_ideas.length > 0) {
+    suggestions.push({
+      title: leadEntry.item.dish_ideas[0],
+      style: `${lead} Favorite`,
+      description: `Pairs ${lead} (${leadEntry.item.notes.slice(0, 2).join(", ")}) with ${list} for balanced contrast.`,
+    });
+  }
+
+  // 4. Quick sauce / condiment / side idea using all ingredients
+  suggestions.push({
+    title: `${lead}–${partner} Finishing Compote or Glaze`,
+    style: "Sauce / Side",
+    description: `Reduce ${list} with a splash of stock or citrus into a versatile glaze for grilled proteins, grains, or pastry.`,
+  });
+
+  return suggestions.slice(0, 4);
+}
+
 
 

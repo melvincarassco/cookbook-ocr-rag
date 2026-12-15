@@ -30,8 +30,10 @@ import {
   buildSmartAskResult,
   buildSmartIngredientProfile,
   buildSmartPairBridge,
+  findClosestCatalogIngredient,
   getDietaryConflict,
   getSafeDietarySubstitute,
+  suggestRecipesForDish,
 } from "./data/trainedModelHelper";
 
 interface Citation {
@@ -81,6 +83,7 @@ interface FlavorProfile {
   surprising_pairings: PairingItem[];
   substitutes: string[];
   culinary_tip: string;
+  dish_ideas?: string[];
   citations: Citation[];
 }
 
@@ -101,6 +104,7 @@ interface CatalogIngredient {
   surprising?: PairingItem[];
   substitutes?: string[];
   tip?: string;
+  dish_ideas?: string[];
 }
 
 interface FlavorFamily {
@@ -346,6 +350,23 @@ const DEMO_CATALOG: FlavorFamily[] = [
         ],
         substitutes: ["Papaya", "Ripe Peach"],
         tip: "Balance ripe mango's richness with lime juice, flaky salt, and a pinch of chili.",
+      },
+      {
+        name: "Blueberry",
+        notes: ["sweet", "tart", "floral"],
+        top_pairings: ["Lemon", "Cardamom", "Thyme"],
+        surprising: [
+          { ingredient: "Duck", affinity: 0.85, bridge: "Berry acidity and tannins cut rich rendered duck fat" },
+          { ingredient: "Goat Cheese", affinity: 0.84, bridge: "Tangy creaminess highlights jammy berry sweetness" },
+        ],
+        substitutes: ["Blackberry", "Blackcurrant", "Bilberry"],
+        tip: "Simmer lightly with lemon zest and a sprig of thyme for savory glazes, or fold fresh into tarts.",
+        dish_ideas: [
+          "Blueberry, Lemon & Cardamom Butter Galette",
+          "Seared Duck Breast with Blueberry-Thyme Gastrique",
+          "Whipped Ricotta Toast with Warm Blueberry Compote & Mint",
+          "Wild Blueberry & Balsamic Vinaigrette over Bitter Greens",
+        ],
       },
       {
         name: "Dark Chocolate",
@@ -677,6 +698,7 @@ export default function App() {
     return ["Saffron", "Fennel", "Lemon"];
   });
   const [dishMethod, setDishMethod] = useState<"Roast" | "Braise" | "Crudo" | "Pastry" | "Broth">("Braise");
+  const [dishInput, setDishInput] = useState("");
   const [copiedLink, setCopiedLink] = useState(false);
 
   // Feature #4: Station Prep Card state
@@ -1060,10 +1082,46 @@ export default function App() {
               </div>
             </div>
 
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const val = dishInput.trim();
+                if (!val) return;
+                const matched = findClosestCatalogIngredient(val, catalog);
+                const toAdd =
+                  matched && matched.toLowerCase() === val.toLowerCase() ? matched : val;
+                if (!dishPalette.some((d) => d.toLowerCase() === toAdd.toLowerCase())) {
+                  toggleDishIngredient(toAdd);
+                }
+                void lookupFlavor(toAdd);
+                setDishInput("");
+              }}
+              className="flex flex-wrap gap-2"
+            >
+              <input
+                list="dish-ingredient-options"
+                className="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-xs"
+                placeholder="Type or select any ingredient to add (e.g. Blueberry, Saffron, Salmon)..."
+                value={dishInput}
+                onChange={(e) => setDishInput(e.target.value)}
+              />
+              <datalist id="dish-ingredient-options">
+                {catalog.flatMap((f) => f.ingredients).map((item) => (
+                  <option key={item.name} value={item.name} />
+                ))}
+              </datalist>
+              <button
+                type="submit"
+                className="px-3 py-1.5 rounded-lg bg-blue-800 text-white text-xs font-semibold inline-flex items-center gap-1"
+              >
+                <Plus className="w-3.5 h-3.5" /> Add to Dish
+              </button>
+            </form>
+
             <div className="flex flex-wrap items-center gap-2 min-h-[36px]">
               {dishPalette.length === 0 ? (
                 <span className="text-xs text-zinc-400">
-                  Click + on any ingredient below to add it to your tasting palette.
+                  Type an ingredient above or click + on any ingredient below to build your dish.
                 </span>
               ) : (
                 dishPalette.map((item) => (
@@ -1153,6 +1211,36 @@ export default function App() {
                 </div>
               </div>
             )}
+
+            {dishPalette.length > 0 &&
+              (() => {
+                const recipes = suggestRecipesForDish(dishPalette, dishMethod, catalog);
+                if (recipes.length === 0) return null;
+                return (
+                  <div className="p-3.5 rounded-xl bg-white border border-stone-200 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="text-[11px] font-semibold text-blue-900 uppercase">
+                        Suggested Recipes for Your Ingredients ({recipes.length})
+                      </div>
+                      <span className="text-[11px] text-zinc-500">Tailored to {dishMethod}</span>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                      {recipes.map((r) => (
+                        <div key={r.title} className="p-3 rounded-lg bg-stone-50 border border-stone-200 text-xs space-y-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-bold text-stone-900">{r.title}</span>
+                            <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-semibold shrink-0">
+                              {r.style}
+                            </span>
+                          </div>
+                          <p className="text-zinc-600 leading-relaxed">{r.description}</p>
+                          {r.source && <div className="text-[10px] text-blue-800 font-medium">{r.source}</div>}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
 
             {dietaryFilters.length > 0 &&
               (() => {
@@ -1360,6 +1448,58 @@ export default function App() {
                   );
                 })}
             </div>
+
+            {normalizedDirQuery &&
+              catalog
+                .filter((f) => selectedFamily === "All" || f.family === selectedFamily)
+                .every(
+                  (fam) =>
+                    fam.ingredients.filter(
+                      (item) =>
+                        item.name.toLowerCase().includes(normalizedDirQuery) ||
+                        item.notes.some((n) => n.toLowerCase().includes(normalizedDirQuery))
+                    ).length === 0
+                ) &&
+              (() => {
+                const suggestion = findClosestCatalogIngredient(directoryQuery, catalog);
+                const targetName = suggestion ?? directoryQuery.trim();
+                return (
+                  <div className="p-4 rounded-xl bg-blue-50/70 border border-blue-200 text-xs flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      {suggestion ? (
+                        <>
+                          No exact match for <strong>&ldquo;{directoryQuery.trim()}&rdquo;</strong>. Did you mean{" "}
+                          <strong className="text-blue-900">{suggestion}</strong>?
+                        </>
+                      ) : (
+                        <>
+                          <strong>&ldquo;{directoryQuery.trim()}&rdquo;</strong> isn&apos;t in the quick family cards
+                          yet — you can still explore its flavor pairings, recipes, or add it to your dish!
+                        </>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (suggestion) setDirectoryQuery(suggestion);
+                          void lookupFlavor(targetName);
+                        }}
+                        className="px-3 py-1.5 rounded-lg bg-blue-800 text-white font-semibold"
+                      >
+                        Explore {targetName}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => toggleDishIngredient(targetName)}
+                        className="px-3 py-1.5 rounded-lg bg-white border border-blue-300 text-blue-900 font-semibold"
+                      >
+                        + Add to Dish
+                      </button>
+                    </div>
+                  </div>
+                );
+              })()}
           </section>
 
           <section className="p-5 rounded-2xl bg-white border border-stone-200 space-y-4">
@@ -1496,6 +1636,19 @@ export default function App() {
                       </div>
                     )}
                   </div>
+
+                  {profile.dish_ideas && profile.dish_ideas.length > 0 && (
+                    <div className="p-3 rounded-xl bg-blue-50/60 border border-blue-200 text-xs space-y-1.5">
+                      <div className="font-bold text-blue-900 uppercase text-[11px]">
+                        What You Can Make With {profile.ingredient}
+                      </div>
+                      <ul className="list-disc pl-4 space-y-1 text-stone-700">
+                        {profile.dish_ideas.map((idea) => (
+                          <li key={idea}>{idea}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
 
                 <div>
@@ -1650,6 +1803,19 @@ export default function App() {
                       </div>
                     )}
                   </div>
+
+                  {profile.dish_ideas && profile.dish_ideas.length > 0 && (
+                    <div className="p-3 rounded-xl bg-blue-50/60 border border-blue-200 text-xs space-y-1.5">
+                      <div className="font-bold text-blue-900 uppercase text-[11px]">
+                        What You Can Make With {profile.ingredient}
+                      </div>
+                      <ul className="list-disc pl-4 space-y-1 text-stone-700">
+                        {profile.dish_ideas.map((idea) => (
+                          <li key={idea}>{idea}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
 
                 <div>
