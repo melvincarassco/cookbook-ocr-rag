@@ -1,0 +1,2932 @@
+[
+  {
+    "id": 1,
+    "page": 35,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for Atlantic wolffish?",
+    "answer": "Atlantic wolffish has a sweet, meaty, and succulent flesh. Classic pairings include it with creamy sauces like hollandaise or butter, and it can also be paired surprisingly well with sweet and sour flavors such as a tamarind glaze or a sweet chili sauce.",
+    "keywords": [
+      "atlantic",
+      "wolffish"
+    ]
+  },
+  {
+    "id": 2,
+    "page": 26,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising pairings for Atlantic Whiting?",
+    "answer": "Classic pairings include olive oil butter, milk, parsley, and chervil. Surprising pairings could include smoked or dried whiting, which might not be as common but can offer interesting flavor contrasts.",
+    "keywords": [
+      "atlantic",
+      "whiting"
+    ]
+  },
+  {
+    "id": 3,
+    "page": 128,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for poultry?",
+    "answer": "Classic pairings include herbs like thyme and rosemary, and vegetables like carrots and onions. Surprising pairings could include pineapple (as in Pineapple Chicken) or chocolate (as in Chicken with Chocolate Sauce).",
+    "keywords": [
+      "poultry"
+    ]
+  },
+  {
+    "id": 4,
+    "page": 124,
+    "split": "train",
+    "category": "Classic Dishes",
+    "question": "What are some classic recipes that use mutton?",
+    "answer": "Classic recipes that use mutton include Irish stew, mutton biryani, mutton rogan josh, mutton pie, and Scotch broth.",
+    "keywords": [
+      "mutton"
+    ]
+  },
+  {
+    "id": 5,
+    "page": 94,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "How should cuttlefish be prepared to maintain its texture and taste?",
+    "answer": "Cuttlefish is best casseroled slowly and extensively. If pan-fried for more than a minute, it will toughen and lose its translucency.",
+    "keywords": [
+      "cuttlefish"
+    ]
+  },
+  {
+    "id": 6,
+    "page": 75,
+    "split": "train",
+    "category": "Flavor Notes",
+    "question": "What flavor note does lemon juice bring out in oysters?",
+    "answer": "Lemon juice enhances the natural flavors of oysters.",
+    "keywords": [
+      "note",
+      "lemon",
+      "juice",
+      "oysters"
+    ]
+  },
+  {
+    "id": 7,
+    "page": 102,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising pairings for fish roe (caviar)?",
+    "answer": "Classic pairings include caviar with blinis (Russian pancakes) and vodka. Surprising pairings could be caviar with avocado or caviar with chocolate.",
+    "keywords": [
+      "fish",
+      "roe",
+      "caviar"
+    ]
+  },
+  {
+    "id": 8,
+    "page": 28,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "How should bream be prepared and what are some important culinary tips for handling bream?",
+    "answer": "Bream can be cooked by pan-frying, grilling, or baking. Important culinary tips include careful trimming and scaling, as many bream species have sharp points on their dorsal and anal fins that should be trimmed before scaling. Bream is best when simply pan-fried and has a round, deep, laterally compressed body with a long, single, spiny dorsal fin.",
+    "keywords": [
+      "bream"
+    ]
+  },
+  {
+    "id": 9,
+    "page": 35,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "Can you suggest a substitute for redfish in recipes?",
+    "answer": "Yes, Atlantic wolffish can be used as a substitute for redfish due to similar texture and flavor profiles. Other suitable substitutes could include hake, cod, or even certain types of flatfish.",
+    "keywords": [
+      "redfish"
+    ]
+  },
+  {
+    "id": 10,
+    "page": 56,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some flavor pairings for catfish?",
+    "answer": "Flavor pairings for catfish include cornmeal, sesame seeds, soured cream, mushrooms, spring onions, parsley, bay leaf, thyme, and river cobbler (Pangasid family).",
+    "keywords": [
+      "catfish"
+    ]
+  },
+  {
+    "id": 11,
+    "page": 83,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "Can you suggest a substitute for green-lipped mussels in a recipe?",
+    "answer": "Green-lipped mussels can be substituted with other species of mussels such as white mussels, blue mussels, or even other types of shellfish like clams or oysters depending on the recipe.",
+    "keywords": [
+      "green",
+      "lipped",
+      "mussels"
+    ]
+  },
+  {
+    "id": 12,
+    "page": 29,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for bream fish?",
+    "answer": "Classic pairings include dill, tarragon, rosemary, oregano, spring onion, fennel, and white wine. Surprising pairings could include matcha green tea, smoked paprika, or even a hint of curry powder to add an unexpected twist.",
+    "keywords": [
+      "bream",
+      "fish"
+    ]
+  },
+  {
+    "id": 13,
+    "page": 58,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "How can carp frames be used in cooking?",
+    "answer": "Carp frames can be used to make stock and soup.",
+    "keywords": [
+      "carp",
+      "frames"
+    ]
+  },
+  {
+    "id": 14,
+    "page": 99,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising pairings for cold-smoked haddock in Kedgeree?",
+    "answer": "Classic pairing: white rice, onion, curry powder, haddock, and hard-boiled eggs. Surprising pairing: smoked halibut, kipper, dill.",
+    "keywords": [
+      "cold",
+      "smoked",
+      "haddock",
+      "kedgeree"
+    ]
+  },
+  {
+    "id": 15,
+    "page": 65,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "What is a suitable substitute for Atlantic salmon in this recipe?",
+    "answer": "A chinook salmon could be a suitable substitute as it is slightly leaner but still succulent and sweet, making it good for grilling, pan-frying, and baking.",
+    "keywords": [
+      "atlantic",
+      "salmon"
+    ]
+  },
+  {
+    "id": 16,
+    "page": 125,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "How should I store goat meat to keep it fresh?",
+    "answer": "Store goat meat well-wrapped in the bottom of the fridge for up to 4 days or tightly wrap and freeze for up to 6 months.",
+    "keywords": [
+      "store",
+      "goat",
+      "meat",
+      "keep",
+      "fresh"
+    ]
+  },
+  {
+    "id": 17,
+    "page": 83,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for mussels?",
+    "answer": "Classic pairings include white wine, butter, garlic, cream, ginger, lemon grass, spices, parsley, coriander, dill, rosemary, fennel, and peโมd. Surprising pairings might include mussels with fennel, dill, or coriander.",
+    "keywords": [
+      "mussels"
+    ]
+  },
+  {
+    "id": 18,
+    "page": 39,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "Can you suggest a substitute for trevally fish based on its characteristics?",
+    "answer": "Floridapompano (Trachinotus carolinus) is a good alternative to trevally, known for its buttery-flavored flesh that takes spicy and strong flavors well.",
+    "keywords": [
+      "trevally",
+      "fish"
+    ]
+  },
+  {
+    "id": 19,
+    "page": 59,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "How should common carp be prepared before handling?",
+    "answer": "Before handling common carp, wash the fish to remove slime and take care when preparing it whole as the scutes are sharp.",
+    "keywords": [
+      "common",
+      "carp",
+      "before"
+    ]
+  },
+  {
+    "id": 20,
+    "page": 54,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are the key flavor pairing suggestions for Nile Perch?",
+    "answer": "Nile Perch can be paired with pakchoi, lime, chilli, fresh herbs, white wine, and mild to medium spices.",
+    "keywords": [
+      "pairing",
+      "nile",
+      "perch"
+    ]
+  },
+  {
+    "id": 21,
+    "page": 20,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "How can I substitute mackerel or red mullet in recipes for other types of fish?",
+    "answer": "You can substitute mackerel or red mullet with other oily fish such as sardines, herring, or anchovies. For a lighter option, you can use cod, tilapia, or sea bass.",
+    "keywords": [
+      "mackerel",
+      "red",
+      "mullet",
+      "fish"
+    ]
+  },
+  {
+    "id": 22,
+    "page": 91,
+    "split": "train",
+    "category": "Flavor Notes",
+    "question": "What is the best part of the Red King Crab for flavor?",
+    "answer": "The best meat is in the legs and claws.",
+    "keywords": [
+      "red",
+      "king",
+      "crab"
+    ]
+  },
+  {
+    "id": 23,
+    "page": 60,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "Can you suggest a substitute for Pike in recipes that call for it?",
+    "answer": "Zander, walleye, perch, and American yellow perch could be used as substitutes for Pike in recipes.",
+    "keywords": [
+      "pike",
+      "call"
+    ]
+  },
+  {
+    "id": 24,
+    "page": 100,
+    "split": "train",
+    "category": "Flavor Notes",
+    "question": "How does the process of salting fish affect its flavor and safety?",
+    "answer": "Salting fish draws out moisture and intensifies the flavor, making it more salty. To ensure safety, the fish must be completely saturated with salt or 'struck through' to remove any remaining bacteria.",
+    "keywords": [
+      "process",
+      "salting",
+      "fish",
+      "affect",
+      "safety"
+    ]
+  },
+  {
+    "id": 25,
+    "page": 130,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What should be used cautiously when marinating chicken due to its delicate flavor?",
+    "answer": "Strong marinades should be used cautiously to preserve the poultry flavor.",
+    "keywords": [
+      "cautiously",
+      "marinating",
+      "chicken",
+      "due",
+      "delicate"
+    ]
+  },
+  {
+    "id": 26,
+    "page": 97,
+    "split": "train",
+    "category": "Other Culinary",
+    "question": "What is the texture of kiln-roasted salmon and what are some versatile uses for it?",
+    "answer": "Kiln-roasted salmon has a forkable texture and can be eaten cold, used in salads, substituted for cold-smoked salmon in recipes, heated and tossed into pasta and rice dishes.",
+    "keywords": [
+      "kiln",
+      "roasted",
+      "salmon",
+      "versatile",
+      "uses"
+    ]
+  },
+  {
+    "id": 27,
+    "page": 80,
+    "split": "train",
+    "category": "Classic Dishes",
+    "question": "What are some classic recipes that feature clams?",
+    "answer": "Classic recipes that feature clams include Manhattan clam chowder (tomato-based) and New England clam chowder (cream-based).",
+    "keywords": [
+      "feature",
+      "clams"
+    ]
+  },
+  {
+    "id": 28,
+    "page": 97,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are the key flavor notes of hot-smoked mackerel and how can it be paired?",
+    "answer": "Hot-smoked mackerel has a rich, oily flavor and works well with spicy relishes or combined with creamed horseradish.",
+    "keywords": [
+      "notes",
+      "hot",
+      "smoked",
+      "mackerel",
+      "paired"
+    ]
+  },
+  {
+    "id": 29,
+    "page": 18,
+    "split": "train",
+    "category": "Other Culinary",
+    "question": "What are the key points to consider when choosing fish to buy?",
+    "answer": "Consider the quality through sight, smell, and touch; ensure the fish is fresh and preferably bought and cooked in season; check the origin and sustainability of the fish; line-catching is better than nets or trawling for sustainability; choose alternatives to endangered species like coley and pollack; and take farmed fish seriously as they can help reduce pressure on wild stocks.",
+    "keywords": [
+      "points",
+      "consider",
+      "choosing",
+      "fish",
+      "buy"
+    ]
+  },
+  {
+    "id": 30,
+    "page": 124,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "How should mutton be prepared for best flavor and tenderness?",
+    "answer": "Mutton should be braised, pot-roasted, or slowly grilled to achieve maximum flavor and tenderness. It is best cooked for longer periods to ensure it becomes tender.",
+    "keywords": [
+      "mutton",
+      "tenderness"
+    ]
+  },
+  {
+    "id": 31,
+    "page": 93,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic pairings for octopus?",
+    "answer": "Classic pairings for octopus include red wine, onions, balsamic vinegar, parsley, sage, rosemary, paprika, chilli, soy sauce, sesame oil, Japanese rice wine vinegar. They are also used in recipes like Polvo alodoze delino (octopus stew), pickled octopus, ceviche de pulpo (marinated octopus), and octopus in red wine.",
+    "keywords": [
+      "octopus"
+    ]
+  },
+  {
+    "id": 32,
+    "page": 33,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising pairings for gurnard?",
+    "answer": "Classic pairings for gurnard include a Provencal stew like bouillabaisse. Surprising pairings could be gurnard with sweet fruits such as pears or apples due to its slightly sweet flesh.",
+    "keywords": [
+      "gurnard"
+    ]
+  },
+  {
+    "id": 33,
+    "page": 42,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic flavor pairings for cuskeel?",
+    "answer": "Butter, citrus, chorizo, pancetta, bay, rosemary",
+    "keywords": [
+      "cuskeel"
+    ]
+  },
+  {
+    "id": 34,
+    "page": 17,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "Can you suggest a substitute for clams in a seafood stew?",
+    "answer": "Mussels or oysters can be used as substitutes for clams in a seafood stew.",
+    "keywords": [
+      "clams",
+      "seafood",
+      "stew"
+    ]
+  },
+  {
+    "id": 35,
+    "page": 31,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What is the best way to prepare red mullet according to the cookbook?",
+    "answer": "The cookbook suggests pan-frying as a simple method that makes the most of the delicate sweetness of red mullet.",
+    "keywords": [
+      "way",
+      "prepare",
+      "red",
+      "mullet",
+      "according",
+      "cookbook"
+    ]
+  },
+  {
+    "id": 36,
+    "page": 115,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising pairings for a leg of veal?",
+    "answer": "Classic pairings for a leg of veal include braising or stewing with herbs and vegetables, roasting with a glaze of wine, oil, or butter, and frying escalopes with breadcrumbs. Surprising pairings could include pairing with spicy dishes, such as chili or curry, or using it in a dessert like veal sweetbread with chocolate sauce.",
+    "keywords": [
+      "leg",
+      "veal"
+    ]
+  },
+  {
+    "id": 37,
+    "page": 52,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some flavor pairings for herring and sardines?",
+    "answer": "Flavor pairings for herring and sardines include beetroot, white wine and red wine vinegar, flat-leaf parsley, coriander, coriander seeds, Mediterranean flavors like olive oil, garlic, lemon, sultanas, pine nuts, parsley, oregano, and thyme.",
+    "keywords": [
+      "herring",
+      "sardines"
+    ]
+  },
+  {
+    "id": 38,
+    "page": 66,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "What are some alternative species to use if eels are not available?",
+    "answer": "An oil-rich species such as mackerel",
+    "keywords": [
+      "alternative",
+      "species",
+      "eels",
+      "not",
+      "available"
+    ]
+  },
+  {
+    "id": 39,
+    "page": 69,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some flavor pairings that work well with plaice or lemon sole?",
+    "answer": "Seafood flavors such as flour, butter, lemon, parsley, breadcrumbs, and herbs like sage work well with plaice or lemon sole.",
+    "keywords": [
+      "work",
+      "plaice",
+      "lemon",
+      "sole"
+    ]
+  },
+  {
+    "id": 40,
+    "page": 20,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising pairings for grilled fish?",
+    "answer": "Classic pairings include lemon, herbs like dill or parsley, and olive oil. Surprising pairings could be grapefruit, avocado, or a spicy salsa.",
+    "keywords": [
+      "grilled",
+      "fish"
+    ]
+  },
+  {
+    "id": 41,
+    "page": 120,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What is the flavor profile of lamb and what are some classic and surprising pairing ingredients?",
+    "answer": "The flavor profile of lamb includes a mild, pale pink meat from spring lambs and a darker, stronger flavored meat from older sheep. Classic pairings include yogurt, aubergine, turnips, garlic, dill, mint, rosemary, apricots, cherries, quince, prunes, lemons, raisins, olives, almonds, cumin, coriander, red currants, oregano, and noisette. Surprising pairings might include fat-tailed sheep from salt marshes or shorelines, which have a special cachet in the Middle East and Asia.",
+    "keywords": [
+      "profile",
+      "lamb",
+      "pairing",
+      "ingredients"
+    ]
+  },
+  {
+    "id": 42,
+    "page": 70,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising pairings for petrale sole?",
+    "answer": "Classic pairings include pan-frying it, while surprising pairings could include pairing it with sweet flavors like honey or fruit due to its naturally sweet flesh.",
+    "keywords": [
+      "petrale",
+      "sole"
+    ]
+  },
+  {
+    "id": 43,
+    "page": 67,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising pairings for garfish?",
+    "answer": "Classic pairings for garfish include serving it fresh and filleted with a delicate taste and fine, flaky texture. Surprising pairings could be combining it with sweet fruits like mango or pineapple due to its subtle sweetness and pairing it with spicy elements like chili or ginger to balance its mild flavor.",
+    "keywords": [
+      "garfish"
+    ]
+  },
+  {
+    "id": 44,
+    "page": 117,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What are the key points about pork mince in terms of fat content and cooking?",
+    "answer": "Pork mince should be quite fatty and should be drained more frequently during cooking than beef or lamb mince, but is equally versatile.",
+    "keywords": [
+      "points",
+      "pork",
+      "mince",
+      "terms",
+      "fat",
+      "content"
+    ]
+  },
+  {
+    "id": 45,
+    "page": 63,
+    "split": "train",
+    "category": "Flavor Notes",
+    "question": "What is Arctic char known for in terms of its flavor profile compared to trout?",
+    "answer": "Arctic char has a lighter, less earthy flavor than trout, with an aroma of thyme and cut grass.",
+    "keywords": [
+      "arctic",
+      "char",
+      "known",
+      "terms",
+      "profile",
+      "compared",
+      "trout"
+    ]
+  },
+  {
+    "id": 46,
+    "page": 73,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What is the classic French way to cook fish simply mentioned in the cookbook?",
+    "answer": "The classic French way to cook fish simply mentioned in the cookbook is Sole Meunière, which involves cooking small whole fish or fillets in clarified butter (a la meuniere).",
+    "keywords": [
+      "french",
+      "way",
+      "cook",
+      "fish",
+      "simply",
+      "mentioned",
+      "cookbook"
+    ]
+  },
+  {
+    "id": 47,
+    "page": 30,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic flavor pairings for Emperor Bream?",
+    "answer": "Emperor Bream works well with Indo-Pacific flavors such as ginger, chilli, and coriander.",
+    "keywords": [
+      "emperor",
+      "bream"
+    ]
+  },
+  {
+    "id": 48,
+    "page": 90,
+    "split": "train",
+    "category": "Other Culinary",
+    "question": "Which crab species is known for its sweet and succulent meat?",
+    "answer": "Snow crabs and King crabs are known for their sweet and succulent meat.",
+    "keywords": [
+      "crab",
+      "species",
+      "known",
+      "sweet",
+      "succulent",
+      "meat"
+    ]
+  },
+  {
+    "id": 49,
+    "page": 44,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What are some tips for choosing sustainable tuna?",
+    "answer": "Choose tuna that comes from either pole-or line-caught sources or is cultivated off the Japanese coast. This ensures a more sustainable source. Additionally, look for species that are well-managed and not critically endangered.",
+    "keywords": [
+      "choosing",
+      "sustainable",
+      "tuna"
+    ]
+  },
+  {
+    "id": 50,
+    "page": 61,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for pike fish?",
+    "answer": "Pike has a mild, white, and bony flesh. Classic pairings include lemon and dill, which complement its subtle flavor. A surprising pairing could be using it in a spicy dish, such as a curry, to add a unique depth to the spices.",
+    "keywords": [
+      "pike",
+      "fish"
+    ]
+  },
+  {
+    "id": 51,
+    "page": 17,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising pairings for saltwater fish?",
+    "answer": "Classic pairings include lemon, herbs like dill or parsley, and white wine. Surprising pairings could be sweet elements like pineapple or mango, or spicy elements like jalapeño or chipotle.",
+    "keywords": [
+      "saltwater",
+      "fish"
+    ]
+  },
+  {
+    "id": 52,
+    "page": 32,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What are the key characteristics of John Dory that make it suitable for certain cooking methods?",
+    "answer": "John Dory has a firm texture and a delicate skin which makes it suitable for pan-frying, grilling, steaming, or baking. Its ability to retain its shape and texture during cooking also makes it ideal for whole fish preparations.",
+    "keywords": [
+      "john",
+      "dory",
+      "certain",
+      "methods"
+    ]
+  },
+  {
+    "id": 53,
+    "page": 50,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What are some culinary tips for preparing swordfish and marlin?",
+    "answer": "Culinary tips for preparing swordfish and marlin include chargrilling them on a griddle pan or barbecue rather than simply grilling them, using a fierce heat to char and color the exterior, and slow cooking as they are slow-growing species that take many years to reach maturity. It's also important to note that pregnant women and small children should avoid eating these fish due to potential mercury content.",
+    "keywords": [
+      "preparing",
+      "swordfish",
+      "marlin"
+    ]
+  },
+  {
+    "id": 54,
+    "page": 96,
+    "split": "train",
+    "category": "Other Culinary",
+    "question": "What are some key points about hot-smoked fish preservation and preparation?",
+    "answer": "Key points include: hot-smoked fish is preserved by brining or salting for a short period, allowing it to dry briefly before smoking; care must be taken when reheating or adding it to a hot dish to avoid toughening the texture; hot-smoked fish has a lightly salted, densely smoked flavor with an opaque appearance and a moist texture; it is often eaten whole, especially in countries like Germany, Sweden, Poland, Estonia, Finland, and Russia; hot-smoked fish generally has a shorter shelf life than cold-smoked fish.",
+    "keywords": [
+      "points",
+      "hot",
+      "smoked",
+      "fish",
+      "preservation",
+      "preparation"
+    ]
+  },
+  {
+    "id": 55,
+    "page": 70,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "What are some substitutes for petrale sole and how should they be prepared?",
+    "answer": "Petrale sole can be substituted with other flatfish such as flounder or dab. They should be prepared similarly, typically pan-fried or baked, depending on the recipe requirements.",
+    "keywords": [
+      "substitutes",
+      "petrale",
+      "sole"
+    ]
+  },
+  {
+    "id": 56,
+    "page": 81,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What are some tips for preparing hard-shell clams for chowder?",
+    "answer": "Discard any open clams and shuck the rest, reserving the juices. Use enough water to the juices to make 600ml (1 pint). Chop the clams and cook them gently. Fry the bacon until crisp, then add potatoes and onions to the pan and fry until softened. Stir in flour and cook for 2 minutes. Add clam juice and milk, season to taste, cover, and simmer for 20 minutes. Uncover and add the clams to simmer gently for 5 minutes. Stir in cream and reheat without boiling before serving.",
+    "keywords": [
+      "preparing",
+      "hard",
+      "shell",
+      "clams",
+      "chowder"
+    ]
+  },
+  {
+    "id": 57,
+    "page": 44,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for tuna?",
+    "answer": "Classic pairings include shoyu, sesame, teriyaki, shiso leaf, Japanese ricewine vinegar, wasabi, tomatoes, garlic, and olives. Surprising pairings could include pairing it with citrus or herbs like dill or parsley.",
+    "keywords": [
+      "tuna"
+    ]
+  },
+  {
+    "id": 58,
+    "page": 49,
+    "split": "train",
+    "category": "Other Culinary",
+    "question": "What should I be cautious about when preparing pufferfish?",
+    "answer": "Pufferfish must be prepared by a licensed chef due to the presence of tetrodotoxin, which can cause paralysis and asphyxiation; there is currently no antidote.",
+    "keywords": [
+      "cautious",
+      "preparing",
+      "pufferfish"
+    ]
+  },
+  {
+    "id": 59,
+    "page": 42,
+    "split": "train",
+    "category": "Classic Dishes",
+    "question": "Can you suggest a classic recipe for mulloway?",
+    "answer": "Ceviche; escabeche",
+    "keywords": [
+      "mulloway"
+    ]
+  },
+  {
+    "id": 60,
+    "page": 92,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "How does the size of squid affect its cooking time?",
+    "answer": "The smaller the squid, the quicker it needs to be cooked. Larger squids require longer cooking times.",
+    "keywords": [
+      "size",
+      "squid",
+      "affect",
+      "time"
+    ]
+  },
+  {
+    "id": 61,
+    "page": 30,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "How should Grey Mullet be prepared for optimal flavor?",
+    "answer": "Grey Mullet can be used fresh, smoked, preserved, dried, or salted. Soaking it in a little acidulated water just before cooking helps improve the flavor.",
+    "keywords": [
+      "grey",
+      "mullet",
+      "optimal"
+    ]
+  },
+  {
+    "id": 62,
+    "page": 103,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What are the flavor notes of keta roe and how can it be used in cooking?",
+    "answer": "Keta roe has a rich salmon-oil taste that is quite exceptional. It can be used as an excellent garnish for canapes or sushi.",
+    "keywords": [
+      "notes",
+      "keta",
+      "roe"
+    ]
+  },
+  {
+    "id": 63,
+    "page": 57,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for catfish?",
+    "answer": "Classic pairings include slaw and ketchup. Surprising pairings could be jalapeno chili and Creole seasoning.",
+    "keywords": [
+      "catfish"
+    ]
+  },
+  {
+    "id": 64,
+    "page": 22,
+    "split": "train",
+    "category": "Classic Dishes",
+    "question": "What are some classic recipes that cod can be used in?",
+    "answer": "Classic recipes that cod can be used in include deep-fried fish and chips, brandade, taramasalata, and cod in parsley sauce.",
+    "keywords": [
+      "cod"
+    ]
+  },
+  {
+    "id": 65,
+    "page": 127,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic or surprising pairings for spring lamb cutlets that can enhance the smokiness from barbecuing?",
+    "answer": "Classic pairings include mint and rosemary, which complement the meat's natural flavors. Surprisingly, pairing it with sweet fruits like peaches or apricots can also work well, balancing the richness of the lamb with their natural sweetness.",
+    "keywords": [
+      "spring",
+      "lamb",
+      "cutlets",
+      "enhance",
+      "smokiness",
+      "barbecuing"
+    ]
+  },
+  {
+    "id": 66,
+    "page": 111,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "Can you suggest a substitute for fillet steak if I want a tender cut but don't have much marbling?",
+    "answer": "You can use sirloin or ribeye steak as substitutes. They are both tender and can be well-marbled depending on the quality.",
+    "keywords": [
+      "fillet",
+      "steak",
+      "want",
+      "tender",
+      "cut",
+      "but",
+      "don",
+      "have"
+    ]
+  },
+  {
+    "id": 67,
+    "page": 12,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising ingredient pairings mentioned in the cookbook passage?",
+    "answer": "Classic pairings include Thai curry and Mexican mole, while surprising ones might include using heirloom beans or ordering ingredients like foie gras or oven-ready squirrel.",
+    "keywords": [
+      "ingredient",
+      "mentioned",
+      "cookbook",
+      "passage"
+    ]
+  },
+  {
+    "id": 68,
+    "page": 93,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "How should I prepare and cook octopus for best results?",
+    "answer": "Octopus benefits more from a slow, gentle stew. Smaller specimens or baby octopus can be briefly cooked. Larger ones can be blanched briefly, then marinated to serve. The fleshy head (mantle) should be finely sliced and stir-fried or slowly casseroled.",
+    "keywords": [
+      "prepare",
+      "cook",
+      "octopus",
+      "results"
+    ]
+  },
+  {
+    "id": 69,
+    "page": 119,
+    "split": "train",
+    "category": "Other Culinary",
+    "question": "What are the classic ingredients used in Porc à la Normande?",
+    "answer": "The classic ingredients used in Porc à la Normande are apples, cream, and cider.",
+    "keywords": [
+      "ingredients",
+      "porc",
+      "normande"
+    ]
+  },
+  {
+    "id": 70,
+    "page": 47,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "What are some substitutes for chub mackerel in dishes?",
+    "answer": "Chub mackerel can be substituted with other similar species such as Atlantic mackerel (Scomber scombrus) or Spanish mackerel (Scomberomorus maculatus).",
+    "keywords": [
+      "substitutes",
+      "chub",
+      "mackerel",
+      "dishes"
+    ]
+  },
+  {
+    "id": 71,
+    "page": 85,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic pairings for fresh signal crayfish?",
+    "answer": "Fresh signal crayfish can be paired with melted butter and bread, and are featured in classic recipes such as jambalaya and crayfish étouffée.",
+    "keywords": [
+      "fresh",
+      "signal",
+      "crayfish"
+    ]
+  },
+  {
+    "id": 72,
+    "page": 57,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "Can you suggest a substitute for river cobbler in this recipe?",
+    "answer": "Yes, tilapia can be used as a substitute for river cobbler (Pangasius bocourti) in this recipe.",
+    "keywords": [
+      "river",
+      "cobbler"
+    ]
+  },
+  {
+    "id": 73,
+    "page": 64,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "Can you suggest a substitute for Atlantic salmon if it's not available?",
+    "answer": "If Atlantic salmon is not available, you can use other oily fish such as trout, mackerel, or sardines as a substitute. These fish have a similar texture and can be prepared in the same ways.",
+    "keywords": [
+      "atlantic",
+      "salmon",
+      "not",
+      "available"
+    ]
+  },
+  {
+    "id": 74,
+    "page": 36,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic flavor pairings for grouper fish?",
+    "answer": "Soy Sauce, sesame, Parmesan, olive oil, butter, lime, red chilli, coriander, ackee.",
+    "keywords": [
+      "grouper",
+      "fish"
+    ]
+  },
+  {
+    "id": 75,
+    "page": 81,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising pairings for hard-shell clams in chowder?",
+    "answer": "Hard-shell clams can be paired classically with thick-cut streaky bacon, floury potatoes like King Edwards, and onions. Surprisingly, they can also be paired with amande (dog cockle), which has a round shape and a beige shell, often caught around European coasts.",
+    "keywords": [
+      "hard",
+      "shell",
+      "clams",
+      "chowder"
+    ]
+  },
+  {
+    "id": 76,
+    "page": 125,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for goat meat?",
+    "answer": "Classic pairings include yogurt, chilli, garlic, onion, ginger, mint, orange, peanuts, allspice, cumin, curry powder, fenugreek, jerk seasoning, honey, vinegar, and soy sauce. Surprising pairings might include pairing goat meat with chocolate or coffee in certain dishes.",
+    "keywords": [
+      "goat",
+      "meat"
+    ]
+  },
+  {
+    "id": 77,
+    "page": 110,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What are some tips for selecting and storing beef?",
+    "answer": "For selecting beef, look for a good marbling of fat, which indicates superior quality. A darker color suggests the beef has been matured, with an ideal period of 3-4 weeks. The best sirloin joints should have a layer of creamy fat on the outside. For storage, wrap beef tightly in the fridge: joints can last up to 6 days, steaks and diced meat up to 4 days, and mince up to 2 days. Beef can be frozen tightly wrapped for up to 9 months.",
+    "keywords": [
+      "selecting",
+      "storing",
+      "beef"
+    ]
+  },
+  {
+    "id": 78,
+    "page": 122,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising pairings for lamb and mutton dishes?",
+    "answer": "Classic pairings for lamb and mutton include aubergines in Moussaka. Surprising pairings could include pairing with sweet fruits like figs or apricots, or using it in sweet dishes such as lamb and apricot tagine.",
+    "keywords": [
+      "lamb",
+      "mutton",
+      "dishes"
+    ]
+  },
+  {
+    "id": 79,
+    "page": 22,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some flavor pairings that go well with cod?",
+    "answer": "Flavor pairings that go well with cod include dill, parsley, bay leaf, emon, olive oil, tomatoes, olives, capers, garlic, breadcrumbs, and butter.",
+    "keywords": [
+      "cod"
+    ]
+  },
+  {
+    "id": 80,
+    "page": 114,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some flavor pairing suggestions for veal?",
+    "answer": "Flavor pairing suggestions for veal include cream, eggs, lemon, shallots, garlic, mushrooms, gherkins, capers, rosemary, tarragon, thyme, parsley, white wine, vermouth, Marsala, and a pungent fresh gremolata.",
+    "keywords": [
+      "pairing",
+      "veal"
+    ]
+  },
+  {
+    "id": 81,
+    "page": 78,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "How should abalone be prepared to maintain its flavor and texture?",
+    "answer": "To maintain flavor and texture, abalone should be tenderized by pounding before cooking, sautéed or fried briefly, and not overcooked to avoid becoming tough.",
+    "keywords": [
+      "abalone"
+    ]
+  },
+  {
+    "id": 82,
+    "page": 84,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "Can you suggest a substitute for oysters in a recipe?",
+    "answer": "For a substitute, you could use other types of shellfish like clams or mussels, or even a non-seafood option like tofu or tempeh, depending on the dish.",
+    "keywords": [
+      "oysters"
+    ]
+  },
+  {
+    "id": 83,
+    "page": 62,
+    "split": "train",
+    "category": "Classic Dishes",
+    "question": "Can you provide a classic recipe using trout?",
+    "answer": "A classic recipe using trout is poaching it immediately in an acidulated court bouillon, which turns it blue, or potted char.",
+    "keywords": [
+      "provide",
+      "using",
+      "trout"
+    ]
+  },
+  {
+    "id": 84,
+    "page": 103,
+    "split": "train",
+    "category": "Other Culinary",
+    "question": "What is taramasalata and what fish roe is traditionally used in its preparation?",
+    "answer": "Taramasalata is a dish made from salted fish roe, typically using the dried roe of grey mullet. Keta roe, which comes from Pacific salmon, is also mentioned as a suitable alternative.",
+    "keywords": [
+      "taramasalata",
+      "fish",
+      "roe",
+      "traditionally",
+      "preparation"
+    ]
+  },
+  {
+    "id": 85,
+    "page": 18,
+    "split": "train",
+    "category": "Other Culinary",
+    "question": "What are the signs of a high-quality whole fish?",
+    "answer": "Look for bright and glistening scales firmly attached to the skin; bright, convex eyes with a translucent cornea; and a bright, evenly distributed surface on the skin of a gutted fresh fish.",
+    "keywords": [
+      "signs",
+      "high",
+      "quality",
+      "whole",
+      "fish"
+    ]
+  },
+  {
+    "id": 86,
+    "page": 59,
+    "split": "train",
+    "category": "Other Culinary",
+    "question": "What herbs can be used to grill or bake freshwater bream?",
+    "answer": "Herbs such as thyme or rosemary can be used to grill or bake freshwater bream.",
+    "keywords": [
+      "herbs",
+      "grill",
+      "bake",
+      "freshwater",
+      "bream"
+    ]
+  },
+  {
+    "id": 87,
+    "page": 46,
+    "split": "train",
+    "category": "Classic Dishes",
+    "question": "What are some classic recipes involving mackerel and bonito?",
+    "answer": "Classic recipes involving mackerel and bonito include Soused mackerel, cuTs usually whole and ungutted, fillets and steaks of the larger bonito kingfish, or mackerel, and gravad mackerel.",
+    "keywords": [
+      "involving",
+      "mackerel",
+      "bonito"
+    ]
+  },
+  {
+    "id": 88,
+    "page": 40,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "Can you suggest a surprising flavor pairing for snapper that might not be commonly used?",
+    "answer": "A surprising flavor pairing for snapper could be using it in a fish stew (Blaff from Martinique) or blackening it with Cajun spices.",
+    "keywords": [
+      "pairing",
+      "snapper",
+      "might",
+      "not",
+      "commonly"
+    ]
+  },
+  {
+    "id": 89,
+    "page": 129,
+    "split": "train",
+    "category": "Other Culinary",
+    "question": "How do you flatten a whole bird for spatchcocking?",
+    "answer": "Use a pair of poultry shears or strong sharp kitchen scissors to cut the bird open, open it out and flatten it. Press down sharply on the breast with the palm of your hand to make it as evenly flat as possible.",
+    "keywords": [
+      "flatten",
+      "whole",
+      "bird",
+      "spatchcocking"
+    ]
+  },
+  {
+    "id": 90,
+    "page": 85,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "Can you suggest a substitute for crayfish in a recipe?",
+    "answer": "Crayfish can be substituted with lobsterettes (Nephropidae group) or other crustaceans like yabbies (Cherax destructor) or West Australian marron (C. destruotor), which are closely related and have similar characteristics.",
+    "keywords": [
+      "crayfish"
+    ]
+  },
+  {
+    "id": 91,
+    "page": 87,
+    "split": "train",
+    "category": "Classic Dishes",
+    "question": "What is the best type of lobster for flavor in a dish like Lobster Thermidor?",
+    "answer": "Typically, the tail meat of lobsters comes most sweet, succulent, dense, and highly valued for dishes like Lobster Thermidor.",
+    "keywords": [
+      "type",
+      "lobster",
+      "dish",
+      "like",
+      "thermidor"
+    ]
+  },
+  {
+    "id": 92,
+    "page": 127,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "Can you suggest a substitute for lamb cutlets if I want to maintain the smoky flavor but use a different protein?",
+    "answer": "You could use chicken breast or pork chops. For chicken, marinate in a mix of lemon, garlic, and herbs before grilling to enhance the smoky flavor. For pork, consider using a spice rub with paprika and cumin.",
+    "keywords": [
+      "lamb",
+      "cutlets",
+      "want",
+      "smoky",
+      "but",
+      "different",
+      "protein"
+    ]
+  },
+  {
+    "id": 93,
+    "page": 95,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "How do you prepare goose barnacles before cooking?",
+    "answer": "Before cooking, the tough skin of goose barnacles needs to be removed with the help of a nail or can be peeled away after cooking. The creature's soft protruding body is covered in thick skin that needs to be tenderized in a slow casserole or braised.",
+    "keywords": [
+      "prepare",
+      "goose",
+      "barnacles",
+      "before"
+    ]
+  },
+  {
+    "id": 94,
+    "page": 98,
+    "split": "train",
+    "category": "Classic Dishes",
+    "question": "What are some classic recipes that include smoked salmon?",
+    "answer": "Some classic recipes that include smoked salmon are Finnahan haddie, poached egg with smoked salmon, capers, kedgeree, Cullen skink, and smoked haddock.",
+    "keywords": [
+      "include",
+      "smoked",
+      "salmon"
+    ]
+  },
+  {
+    "id": 95,
+    "page": 91,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "How should Dungeness crab meat be prepared for a seafood platter?",
+    "answer": "Scoop out the brown meat from the carapace, remove the delicate and sweet flavored white meat, and serve simply with melted butter.",
+    "keywords": [
+      "dungeness",
+      "crab",
+      "meat",
+      "seafood",
+      "platter"
+    ]
+  },
+  {
+    "id": 96,
+    "page": 101,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for salt cod?",
+    "answer": "Salt cod can be paired classically with dried shrimps, garlic, olive oil, milk, and parsley. Surprisingly, it can also be paired with dried scallops, black olives, and black pepper.",
+    "keywords": [
+      "salt",
+      "cod"
+    ]
+  },
+  {
+    "id": 97,
+    "page": 55,
+    "split": "train",
+    "category": "Other Culinary",
+    "question": "How should I remove the scales from a Barramundi fish?",
+    "answer": "To remove the scales from a Barramundi fish, you can use a scaler running from the tail to the head, or you can score the skin with a knife and then peel off the scales by hand.",
+    "keywords": [
+      "remove",
+      "scales",
+      "barramundi",
+      "fish"
+    ]
+  },
+  {
+    "id": 98,
+    "page": 78,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic flavor pairings for abalone?",
+    "answer": "Classic flavor pairings for abalone include Chinese ear mushrooms, sesame, soy sauce, ginger, garlic, and oyster sauce.",
+    "keywords": [
+      "abalone"
+    ]
+  },
+  {
+    "id": 99,
+    "page": 113,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some surprising ingredient pairings for beef in this recipe, and how can they be used effectively?",
+    "answer": "Surprisingly, pancetta, which is typically used in Italian dishes, pairs well with beef in this ragu. It adds a smoky, salty note that complements the richness of the beef. Use it by finely chopping and sautéing it along with onions, carrots, and celery to build the base of the sauce.",
+    "keywords": [
+      "ingredient",
+      "beef",
+      "effectively"
+    ]
+  },
+  {
+    "id": 100,
+    "page": 77,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What is a suitable method for cooking prepared raw shellfish like scallops and prawns?",
+    "answer": "Grilling is a suitable method for preparing raw shellfish like scallops and prawns, using high heat and marinating them in an oil mixed with fresh herbs and other seasonings.",
+    "keywords": [
+      "method",
+      "raw",
+      "shellfish",
+      "like",
+      "scallops",
+      "prawns"
+    ]
+  },
+  {
+    "id": 101,
+    "page": 114,
+    "split": "train",
+    "category": "Classic Dishes",
+    "question": "What are some classic recipes that use veal?",
+    "answer": "Classic recipes that use veal include Osso Buco, Blanquette de Veau, Wiener Schnitzel, Saltimbocca alla Romana, Cotoletto alla Milanese, and Vitello Tonnato.",
+    "keywords": [
+      "veal"
+    ]
+  },
+  {
+    "id": 102,
+    "page": 75,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What is the best way to enjoy oysters according to the cookbook?",
+    "answer": "Oysters are best enjoyed raw, with a squeeze of lemon juice to enhance their flavor.",
+    "keywords": [
+      "way",
+      "enjoy",
+      "oysters",
+      "according",
+      "cookbook"
+    ]
+  },
+  {
+    "id": 103,
+    "page": 96,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for hot-smoked fish?",
+    "answer": "Classic pairings include beef and smoked oyster pie, smoked mackerel pate, smoked mackerel fishcakes, and smoked eel with beetroot and potato salad. Surprising pairings might include radish, cream and creme fraiche, honey, soy sauce, sesame oil, dill, and coriander.",
+    "keywords": [
+      "hot",
+      "smoked",
+      "fish"
+    ]
+  },
+  {
+    "id": 104,
+    "page": 58,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for carp?",
+    "answer": "Classic pairings for carp include paprika, butter, capers, dill, garlic, parsley, cornmeal, ginger, and rice wine. Surprising pairings could include sesame or fennel, given the unique flavors they offer.",
+    "keywords": [
+      "carp"
+    ]
+  },
+  {
+    "id": 105,
+    "page": 79,
+    "split": "train",
+    "category": "Classic Dishes",
+    "question": "What are some classic recipes involving periwinkles and whelks?",
+    "answer": "Classic recipes include periwinkles in the shell with malt vinegar and salt, and winkle and watercress sandwiches. Periwinkles and whelks are also popular in Europe and often served as part of a seafood platter.",
+    "keywords": [
+      "involving",
+      "periwinkles",
+      "whelks"
+    ]
+  },
+  {
+    "id": 106,
+    "page": 39,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for trevally fish?",
+    "answer": "Trevally takes oriental and bold flavors well, including mackerel, jack, and chinchard. It also pairs well with chilli, ginger, and sesame.",
+    "keywords": [
+      "trevally",
+      "fish"
+    ]
+  },
+  {
+    "id": 107,
+    "page": 68,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What is the texture of skate and how should it be handled when cooking?",
+    "answer": "Skate has an unusual fibrous texture and takes a little longer to cook. The skin is difficult to remove and requires thick gloves and pliers, so it is often removed prior to sale.",
+    "keywords": [
+      "skate",
+      "handled"
+    ]
+  },
+  {
+    "id": 108,
+    "page": 61,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "Can you suggest a substitute for yellow perch in recipes?",
+    "answer": "Yellow perch can be substituted with other small, mild-flavored fish such as tilapia or cod. These alternatives will work well in pan-frying and have a similar texture and flavor profile to yellow perch.",
+    "keywords": [
+      "yellow",
+      "perch"
+    ]
+  },
+  {
+    "id": 109,
+    "page": 25,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What are the classic recipes for Ling and how should it be prepared?",
+    "answer": "Classic recipes for Ling include salted ling with mashed potatoes and fish pie. It is best cooked by steaming, pan-frying, grilling, or baking.",
+    "keywords": [
+      "ling"
+    ]
+  },
+  {
+    "id": 110,
+    "page": 95,
+    "split": "train",
+    "category": "Flavor Notes",
+    "question": "What is the taste profile of goose barnacles and what are some classic ways to prepare them?",
+    "answer": "Goose barnacles have a sweet seafood taste similar to crab and crayfish. They can be prepared by steaming or poaching for 2-3 minutes in boiling salted water with a bay leaf and lemon. In Portugal and Spain, they are enjoyed simply steamed over stock, then served straight from the shell.",
+    "keywords": [
+      "profile",
+      "goose",
+      "barnacles",
+      "ways",
+      "prepare",
+      "them"
+    ]
+  },
+  {
+    "id": 111,
+    "page": 60,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for Pike fish?",
+    "answer": "Classic pairings include cream, egg white, butter, sage, lemon, rue, bay leaf, and white wine. Surprising pairings could include zander, walleye, perch, and American yellow perch.",
+    "keywords": [
+      "pike",
+      "fish"
+    ]
+  },
+  {
+    "id": 112,
+    "page": 72,
+    "split": "train",
+    "category": "Classic Dishes",
+    "question": "What are some classic recipes featuring Dover sole?",
+    "answer": "Classic recipes featuring Dover sole include Sole Colbert, lemon sole Doria, grilled Dover sole, and Sole Veronique.",
+    "keywords": [
+      "featuring",
+      "dover",
+      "sole"
+    ]
+  },
+  {
+    "id": 113,
+    "page": 53,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic or surprising pairings for sardines?",
+    "answer": "Sardines can be paired classically with olives, capers, and a squeeze of lemon, which complement their rich and salty flavors. Surprisingly, they also pair well with sweet fruits like apricots or peaches, balancing the saltiness with sweetness.",
+    "keywords": [
+      "sardines"
+    ]
+  },
+  {
+    "id": 114,
+    "page": 90,
+    "split": "train",
+    "category": "Other Culinary",
+    "question": "What is the white meat in crabs typically found in?",
+    "answer": "The white meat in crabs is typically found in the claws, legs, and main body.",
+    "keywords": [
+      "white",
+      "meat",
+      "crabs",
+      "typically",
+      "found"
+    ]
+  },
+  {
+    "id": 115,
+    "page": 26,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "How should Atlantic Whiting be prepared and served to best showcase its delicate texture and taste?",
+    "answer": "Atlantic Whiting should be prepared using gentle cooking methods such as steaming, pan-frying, grilling, or baking to protect the delicate flesh. It's best served very fresh to maintain its subtle taste and texture.",
+    "keywords": [
+      "atlantic",
+      "whiting",
+      "served",
+      "showcase",
+      "delicate"
+    ]
+  },
+  {
+    "id": 116,
+    "page": 63,
+    "split": "train",
+    "category": "Flavor Notes",
+    "question": "What robust flavors can mute the earthy flavor of trout?",
+    "answer": "Herbs such as sage, rosemary, and thyme can mute the earthy flavor of trout.",
+    "keywords": [
+      "robust",
+      "flavors",
+      "mute",
+      "earthy",
+      "trout"
+    ]
+  },
+  {
+    "id": 117,
+    "page": 111,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for T-bone steak?",
+    "answer": "Classic pairings include red wine reduction and roasted root vegetables. Surprising pairings could be spicy peanut sauce or citrusy seafood.",
+    "keywords": [
+      "bone",
+      "steak"
+    ]
+  },
+  {
+    "id": 118,
+    "page": 49,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for pufferfish (fugu)?",
+    "answer": "Pickled ginger, soy sauce, wasabi. Scabbard fish's rich, nutty, and buttery flavor could be considered a surprising pairing.",
+    "keywords": [
+      "pufferfish",
+      "fugu"
+    ]
+  },
+  {
+    "id": 119,
+    "page": 118,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What is the best cooking method for a lean roasting joint of pork and how long should it be cooked?",
+    "answer": "The best cooking method for a lean roasting joint of pork is to grill it. It should be grilled for 2-3 minutes on each side, then reduced heat and cooked for another 2-3 minutes per side, depending on thickness.",
+    "keywords": [
+      "method",
+      "lean",
+      "roasting",
+      "joint",
+      "pork",
+      "long",
+      "cooked"
+    ]
+  },
+  {
+    "id": 120,
+    "page": 66,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic flavor pairings for needlefish or garfish?",
+    "answer": "Okra, corn meal, chilli, onion, garlic, peppers",
+    "keywords": [
+      "needlefish",
+      "garfish"
+    ]
+  },
+  {
+    "id": 121,
+    "page": 52,
+    "split": "train",
+    "category": "Classic Dishes",
+    "question": "What are some classic recipes that include herring and sardines?",
+    "answer": "Classic recipes that include herring and sardines are Pan-fried sprats with lemon, Grilled sardines, and Greeksalad with grilled sardines.",
+    "keywords": [
+      "include",
+      "herring",
+      "sardines"
+    ]
+  },
+  {
+    "id": 122,
+    "page": 107,
+    "split": "train",
+    "category": "Other Culinary",
+    "question": "How does cutting meat against or with the grain affect its texture?",
+    "answer": "Cutting meat against the grain shortens the fibers, making it feel more tender, while cutting with the grain leaves the fibers longer, which can make the meat feel tougher. For naturally tender meat, it can be sliced with the grain, but for tougher cuts, it should be cut across the grain.",
+    "keywords": [
+      "cutting",
+      "meat",
+      "against",
+      "grain",
+      "affect"
+    ]
+  },
+  {
+    "id": 123,
+    "page": 108,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "How long should meat rest after cooking?",
+    "answer": "Resting times depend on the thickness of the meat: rest steaks for 5-10 minutes, joints for up to 40 minutes.",
+    "keywords": [
+      "long",
+      "meat",
+      "rest",
+      "after"
+    ]
+  },
+  {
+    "id": 124,
+    "page": 80,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some surprising flavor pairings for clams?",
+    "answer": "Surprising flavor pairings for clams include cream and onion, which can be used in chowders and other dishes.",
+    "keywords": [
+      "clams"
+    ]
+  },
+  {
+    "id": 125,
+    "page": 130,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What are the main reasons for marinating poultry?",
+    "answer": "To tenderize the meat and add flavor to it.",
+    "keywords": [
+      "main",
+      "reasons",
+      "marinating",
+      "poultry"
+    ]
+  },
+  {
+    "id": 126,
+    "page": 76,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What are some common types of shellfish and how do you cook mussels?",
+    "answer": "Common types of shellfish include crustaceans like lobsters, crabs, prawns, shrimps, and krill; molluscs like gastropods/univalves (whelks, periwinkles, snails, conch), bivalves (oysters, clams, mussels, scallops), and cephalopods (octopus, squid, cuttlefish). Mussels are typically cooked by steaming until they open, then served with garlic, herbs, white wine, or tomato sauce.",
+    "keywords": [
+      "common",
+      "shellfish",
+      "cook",
+      "mussels"
+    ]
+  },
+  {
+    "id": 127,
+    "page": 53,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "Are there any substitutes for sardines in recipes?",
+    "answer": "Yes, you can substitute sardines with other oily fish such as mackerel, anchovies, or even canned tuna, depending on the recipe requirements.",
+    "keywords": [
+      "there",
+      "any",
+      "substitutes",
+      "sardines"
+    ]
+  },
+  {
+    "id": 128,
+    "page": 94,
+    "split": "train",
+    "category": "Classic Dishes",
+    "question": "What are some classic recipes that include cuttlefish?",
+    "answer": "Classic recipes that include cuttlefish are risotto nero, soupieskrasates (cuttlefish in wine), and Tuscan cuttlefish salad.",
+    "keywords": [
+      "include",
+      "cuttlefish"
+    ]
+  },
+  {
+    "id": 129,
+    "page": 21,
+    "split": "train",
+    "category": "Other Culinary",
+    "question": "What are some suitable oils for pan-frying fish?",
+    "answer": "grape seed or canola oil",
+    "keywords": [
+      "oils",
+      "pan",
+      "frying",
+      "fish"
+    ]
+  },
+  {
+    "id": 130,
+    "page": 76,
+    "split": "train",
+    "category": "Other Culinary",
+    "question": "What are the key characteristics to look for when buying live shellfish?",
+    "answer": "Live shellfish should show signs of life such as movement. Avoid any with cracked or damaged shells. Live bivalves should have a closed shell; if they are open, tap them to see if they close. Octopus, cuttlefish, and squid should be white in appearance; if they are discolored, avoid them.",
+    "keywords": [
+      "look",
+      "buying",
+      "live",
+      "shellfish"
+    ]
+  },
+  {
+    "id": 131,
+    "page": 106,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What are some methods of cooking that benefit meat and how do they affect the flavor and texture?",
+    "answer": "Methods of cooking have evolved to suit particular cuts and are designed to get the best flavor and texture out of the meat. Cooking methods like gentle cooking and slow cooking can tenderize meat and add flavor, while killing harmful bacteria. This is important for making the meat as tender and flavorful as possible.",
+    "keywords": [
+      "methods",
+      "benefit",
+      "meat",
+      "affect"
+    ]
+  },
+  {
+    "id": 132,
+    "page": 48,
+    "split": "train",
+    "category": "Classic Dishes",
+    "question": "What are some classic recipes for Escolar?",
+    "answer": "Grilled escolar may be served with chilli dressing or teriyaki.",
+    "keywords": [
+      "escolar"
+    ]
+  },
+  {
+    "id": 133,
+    "page": 12,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "How has modern harvesting and refrigerated transport affected the availability of fresh produce in cooking?",
+    "answer": "Modern harvesting and refrigerated transport have greatly expanded the availability of fresh produce, allowing for a wider variety of fresh fruits and vegetables to be available year-round regardless of their geographical origin.",
+    "keywords": [
+      "has",
+      "modern",
+      "harvesting",
+      "refrigerated",
+      "transport",
+      "affected",
+      "availability",
+      "fresh"
+    ]
+  },
+  {
+    "id": 134,
+    "page": 37,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "Can you suggest a substitute for bass in a recipe?",
+    "answer": "Seabream can be used as an alternative to bass since they belong to the same family and have similar flavor profiles.",
+    "keywords": [
+      "bass"
+    ]
+  },
+  {
+    "id": 135,
+    "page": 79,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What is the flavor profile of periwinkles and how can they be paired with other ingredients?",
+    "answer": "Periwinkles have a distinct salty, seafood taste and are often likened to clam meat. They are tough and very meaty. They can be paired with chilli vinegar, malt vinegar, salt, and lemon juice.",
+    "keywords": [
+      "profile",
+      "periwinkles",
+      "paired",
+      "ingredients"
+    ]
+  },
+  {
+    "id": 136,
+    "page": 24,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "How can haddock be prepared according to the recipe provided in the cookbook?",
+    "answer": "Haddock can be prepared by poaching it in fish stock and milk, then layering it with spinach and topping it with a mixture of flour, milk, butter, cheese, and breadcrumbs.",
+    "keywords": [
+      "haddock",
+      "according",
+      "provided",
+      "cookbook"
+    ]
+  },
+  {
+    "id": 137,
+    "page": 120,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "How should lamb be stored and what are some cooking methods for different cuts of lamb?",
+    "answer": "Lamb should be stored wrapped in the bottom of the fridge for up to 4 days or tightly wrapped and frozen for up to 6 months. Cooking methods vary by cut: roast the rack to serve rosy pink, grill or fry leg steaks and chops, stew diced lamb, and use minced lamb for koftas, pies, and other made dishes. Noisettes, a cut from the boned-out loin, are particularly tender and can be roasted rather than grilled or fried.",
+    "keywords": [
+      "lamb",
+      "stored",
+      "methods",
+      "different",
+      "cuts"
+    ]
+  },
+  {
+    "id": 138,
+    "page": 43,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for monkfish?",
+    "answer": "Classic pairings include chorizo, sage, rosemary, butter, olive oil, and lemon. Surprising pairings could include ingredients like chocolate or coffee due to the fish's meaty texture and ability to hold robust flavors.",
+    "keywords": [
+      "monkfish"
+    ]
+  },
+  {
+    "id": 139,
+    "page": 54,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "Can you suggest a substitute for Murray Cod in recipes?",
+    "answer": "Murray Cod can be substituted with Barramundi, Snapper, Grouper, or Coral Trout.",
+    "keywords": [
+      "murray",
+      "cod"
+    ]
+  },
+  {
+    "id": 140,
+    "page": 117,
+    "split": "train",
+    "category": "Other Culinary",
+    "question": "What cuts of pork are suitable for quarter cuts and what are their characteristics?",
+    "answer": "Quarter cuts include loin chops, neck/collar, hand, shank/knuckle/hock, shoulder/hand/blade joint (bone-in or boned), shoulder steak, shoulder/sparerib chop, centre-cut boneless/bone-in chop, and diced head. These cuts benefit from the fat on them, keeping the meat succulent as it cooks.",
+    "keywords": [
+      "cuts",
+      "pork",
+      "quarter"
+    ]
+  },
+  {
+    "id": 141,
+    "page": 36,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "What are some alternative fish that can be used interchangeably with grouper?",
+    "answer": "Cod, dolphinfish (Mahi Mahi), and barramundi.",
+    "keywords": [
+      "alternative",
+      "fish",
+      "interchangeably",
+      "grouper"
+    ]
+  },
+  {
+    "id": 142,
+    "page": 51,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic flavor pairings for anchovies?",
+    "answer": "Sherry Vinegar, white wine vinegar, shallots, marjoram, oregano, sage, thyme, parsley",
+    "keywords": [
+      "anchovies"
+    ]
+  },
+  {
+    "id": 143,
+    "page": 112,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What is the correct cooking method for a rump steak?",
+    "answer": "Grill the rump steak to 2 minutes per side for rare, 4 minutes per side for medium, and 6 minutes per side for well-done.",
+    "keywords": [
+      "correct",
+      "method",
+      "rump",
+      "steak"
+    ]
+  },
+  {
+    "id": 144,
+    "page": 82,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "How should bay scallops be cooked to maintain their flavor and texture?",
+    "answer": "Bay scallops should be seared in hot butter for a few seconds on both sides to maintain their tender and sweet meat texture without overcooking, which can cause them to shrink and dry out.",
+    "keywords": [
+      "bay",
+      "scallops",
+      "cooked"
+    ]
+  },
+  {
+    "id": 145,
+    "page": 102,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "What are some substitutes for caviar in recipes?",
+    "answer": "Substitutes for caviar can include other types of fish roe such as salmon roe, trout roe, or even imitation caviar made from fish eggs or other ingredients.",
+    "keywords": [
+      "substitutes",
+      "caviar"
+    ]
+  },
+  {
+    "id": 146,
+    "page": 69,
+    "split": "train",
+    "category": "Classic Dishes",
+    "question": "What are some classic recipes that feature plaice or lemon sole?",
+    "answer": "Plaice/meuniere and sole Veronique are classic recipes that feature plaice or lemon sole.",
+    "keywords": [
+      "feature",
+      "plaice",
+      "lemon",
+      "sole"
+    ]
+  },
+  {
+    "id": 147,
+    "page": 105,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "Can you suggest a surprising pairing for pork that is not commonly used?",
+    "answer": "Pork can be surprisingly paired with sweet and spicy flavors, such as pineapple and jalapeño, to create a unique and flavorful dish.",
+    "keywords": [
+      "pairing",
+      "pork",
+      "not",
+      "commonly"
+    ]
+  },
+  {
+    "id": 148,
+    "page": 21,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "How can you tell if a fish fillet is cooked using the pan-fry method?",
+    "answer": "The fish fillet will lose its translucency and if gently pressed, the flakes of the fish will separate. If the fish is poached, you can see the protein released just at the point when it is cooked.",
+    "keywords": [
+      "tell",
+      "fish",
+      "fillet",
+      "cooked",
+      "using",
+      "pan",
+      "fry",
+      "method"
+    ]
+  },
+  {
+    "id": 149,
+    "page": 89,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "What is the classic ingredient used in Prawn Cocktail and what is a surprising substitute mentioned in this recipe?",
+    "answer": "The classic ingredient used in Prawn Cocktail is tiger prawns. A surprising substitute mentioned in this recipe is Central American shrimp (Litopenaeus vannamei).",
+    "keywords": [
+      "ingredient",
+      "prawn",
+      "cocktail",
+      "mentioned"
+    ]
+  },
+  {
+    "id": 150,
+    "page": 38,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic flavor pairings for saltwater fish from the Carangidae group?",
+    "answer": "Red and green chilli, ginger, soy, warm spice mixes, coconut milk, tomatoes.",
+    "keywords": [
+      "saltwater",
+      "fish",
+      "carangidae",
+      "group"
+    ]
+  },
+  {
+    "id": 151,
+    "page": 115,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What is the best cooking method for a leg steak of veal and how long should it be cooked?",
+    "answer": "The best cooking method for a leg steak of veal is roasting. It should be cooked for 20-35 minutes, plus an additional 25 minutes for every 450g (1lb) of weight, depending on the desired doneness. After cooking, let it rest for 10-15 minutes before serving.",
+    "keywords": [
+      "method",
+      "leg",
+      "steak",
+      "veal",
+      "long",
+      "cooked"
+    ]
+  },
+  {
+    "id": 152,
+    "page": 98,
+    "split": "train",
+    "category": "Other Culinary",
+    "question": "What is the method of smoking fish called where the fish is brined and chilled in the refrigerator over a period of days?",
+    "answer": "The method of smoking fish where the fish is brined and chilled in the refrigerator over a period of days is called cold-smoking.",
+    "keywords": [
+      "method",
+      "smoking",
+      "fish",
+      "called",
+      "where",
+      "brined",
+      "chilled",
+      "refrigerator"
+    ]
+  },
+  {
+    "id": 153,
+    "page": 47,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising pairings for bonito?",
+    "answer": "Bonito is perfect for grilling or barbecuing with a robust-flavored baste or marinade. A surprising pairing could be combining it with sweet fruits like pineapple or mango.",
+    "keywords": [
+      "bonito"
+    ]
+  },
+  {
+    "id": 154,
+    "page": 45,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some flavor notes of yellowfin tuna and how can they be paired classically or surprisingly in dishes?",
+    "answer": "Yellowfin tuna has a tropical and subtle flavor that can be paired classically with citrus (like lime or lemon) to enhance its natural umami and freshness. Surprisingly, it can also be paired with sweet elements such as mango or pineapple for a contrasting yet harmonious flavor profile.",
+    "keywords": [
+      "notes",
+      "yellowfin",
+      "tuna",
+      "paired",
+      "classically",
+      "surprisingly",
+      "dishes"
+    ]
+  },
+  {
+    "id": 155,
+    "page": 108,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What is the effect of high-temperature cooking on meat?",
+    "answer": "High-temperature cooking causes the protein on the outside of the meat to stiffen and push juices towards the center, making the meat more tender and succulent if slightly undercooked and left to rest.",
+    "keywords": [
+      "effect",
+      "high",
+      "temperature",
+      "meat"
+    ]
+  },
+  {
+    "id": 156,
+    "page": 28,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What is the flavor profile of bream fish and what are some classic and surprising pairing suggestions?",
+    "answer": "Bream has a firm and sweet, delicate flavor. Classic pairings include fennel, coriander, lemon, saffron, parsley, garlic, and it's often used in recipes like besugo al horno (a classic festive Spanish dish). Surprising pairings could include Pernod or other anise-flavored liqueurs.",
+    "keywords": [
+      "profile",
+      "bream",
+      "fish",
+      "pairing"
+    ]
+  },
+  {
+    "id": 157,
+    "page": 100,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for salted and dried fish?",
+    "answer": "Classic pairings include olives, garlic, and parsley. Surprising pairings could be coconut, orange, and capers.",
+    "keywords": [
+      "salted",
+      "dried",
+      "fish"
+    ]
+  },
+  {
+    "id": 158,
+    "page": 112,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What is a classic pairing for a Chateaubriand dish?",
+    "answer": "A Bearnaise sauce is a classic pairing for a Chateaubriand dish.",
+    "keywords": [
+      "pairing",
+      "chateaubriand",
+      "dish"
+    ]
+  },
+  {
+    "id": 159,
+    "page": 23,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "Can you suggest a substitute for Pacific Cod in a fish and chips recipe?",
+    "answer": "Saithe (Coley) can be used as a substitute for Pacific Cod in a fish and chips recipe.",
+    "keywords": [
+      "pacific",
+      "cod",
+      "fish",
+      "chips"
+    ]
+  },
+  {
+    "id": 160,
+    "page": 107,
+    "split": "train",
+    "category": "Other Culinary",
+    "question": "What are the key steps to getting crisp crackling from pork skin?",
+    "answer": "Score the rind with a sharp knife, rub it with salt and oil, and roast at a high temperature for 15 minutes, then do not baste the joint for the rest of the cooking time.",
+    "keywords": [
+      "steps",
+      "getting",
+      "crisp",
+      "crackling",
+      "pork",
+      "skin"
+    ]
+  },
+  {
+    "id": 161,
+    "page": 46,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some flavor pairings for mackerel and bonito?",
+    "answer": "Flavor pairings for mackerel and bonito include vinegar, cucumber, daikon, chilli, coriander, Mediterranean basil, olive oil, garlic, shoyu, sesame seed, mirin, and rice.",
+    "keywords": [
+      "mackerel",
+      "bonito"
+    ]
+  },
+  {
+    "id": 162,
+    "page": 71,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for halibut?",
+    "answer": "Classic pairing: Butter, season flour, nutmeg, gherkins, capers, lemon. Surprising pairing: Dried, salted, or cold-smoked.",
+    "keywords": [
+      "halibut"
+    ]
+  },
+  {
+    "id": 163,
+    "page": 86,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some surprising pairings for Rock Spiny Lobster?",
+    "answer": "Rock Spiny Lobster can be surprisingly paired with deep-fried, grilled, or barbecued, and used in dishes like stir-fries, soups, and stews. It can also be boiled with lemon and garlic, or combined with cream and brandy.",
+    "keywords": [
+      "rock",
+      "spiny",
+      "lobster"
+    ]
+  },
+  {
+    "id": 164,
+    "page": 32,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising pairings for John Dory?",
+    "answer": "Classic pairings for John Dory include rich, creamy sauces, wild mushrooms, sage, capers, lemon, and crème fraîche. Surprising pairings could include spicy elements like chili or a sweet element such as fig jam.",
+    "keywords": [
+      "john",
+      "dory"
+    ]
+  },
+  {
+    "id": 165,
+    "page": 24,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for haddock?",
+    "answer": "Classic pairing: milk, bay leaf, dulse, sawdust, cheddar cheese, parsley, nutmeg, breadcrumbs. Surprising pairing: haddock with pollock and Alaskan salmon.",
+    "keywords": [
+      "haddock"
+    ]
+  },
+  {
+    "id": 166,
+    "page": 38,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What is a good cooking method for the flesh of these fish?",
+    "answer": "Grilled, barbecued, or pan-fried.",
+    "keywords": [
+      "method",
+      "flesh",
+      "fish"
+    ]
+  },
+  {
+    "id": 167,
+    "page": 121,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "Can you suggest a substitute for lamb in a recipe?",
+    "answer": "You can substitute beef, pork, or chicken in many recipes that call for lamb. For a more specific substitution, consider using pork tenderloin or beef short ribs, depending on the texture and fat content needed.",
+    "keywords": [
+      "lamb"
+    ]
+  },
+  {
+    "id": 168,
+    "page": 119,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "What is a suitable substitute for pork in this recipe?",
+    "answer": "Leg of lamb or beef can be substituted for pork in this recipe.",
+    "keywords": [
+      "pork"
+    ]
+  },
+  {
+    "id": 169,
+    "page": 33,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "What are some substitutes for gurnard in recipes?",
+    "answer": "Yellow, red, and grey gurnard can be used as substitutes for each other. Other fish like sea bass or cod could also be used as alternatives depending on the recipe.",
+    "keywords": [
+      "substitutes",
+      "gurnard"
+    ]
+  },
+  {
+    "id": 170,
+    "page": 31,
+    "split": "train",
+    "category": "Classic Dishes",
+    "question": "What are some classic recipes that include red mullet?",
+    "answer": "Classic recipes that include red mullet mentioned in the cookbook are Provencal fish soup, fritura malaguena (Andalusian fried fish), and rougets (Provençal fish stew).",
+    "keywords": [
+      "include",
+      "red",
+      "mullet"
+    ]
+  },
+  {
+    "id": 171,
+    "page": 45,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "Can you suggest a substitute for yellowfin tuna in recipes and why it might work well?",
+    "answer": "Skipjack tuna could be a suitable substitute for yellowfin tuna. Both have a similar meaty texture and mild flavor, making them interchangeable in many recipes. Skipjack is slightly smaller but still provides a good amount of meat, which works well in dishes where a firmer, more substantial fish is needed.",
+    "keywords": [
+      "yellowfin",
+      "tuna",
+      "might",
+      "work"
+    ]
+  },
+  {
+    "id": 172,
+    "page": 34,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for wolf fish?",
+    "answer": "Classic pairings include steaming, frying, grilling, poaching, and baking. Surprising pairings could include combining the flavors with robust vegetables or fruits like eggplant, bell peppers, or mango to balance the firm, white, and meaty texture of the fish.",
+    "keywords": [
+      "wolf",
+      "fish"
+    ]
+  },
+  {
+    "id": 173,
+    "page": 55,
+    "split": "train",
+    "category": "Flavor Notes",
+    "question": "What are some classic and surprising flavor combinations for Murray Cod?",
+    "answer": "Murray Cod can be paired classically with Asian flavors such as soy sauce, ginger, and sesame oil. Surprisingly, it can also work well with earthy herbs like thyme and rosemary.",
+    "keywords": [
+      "combinations",
+      "murray",
+      "cod"
+    ]
+  },
+  {
+    "id": 174,
+    "page": 110,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for beef?",
+    "answer": "Classic pairings for beef include cream, garlic, mushrooms, truffle, tomatoes, shallots, tarragon, rosemary, pepper, oyster sauce, mustard, red wine, and classic sauces like béarnaise and beef Wellington. Surprising pairings could include chilli, arikah (a type of citrus fruit), rikihās (New Zealand horseradish), curry, and tzyimmes (a traditional Jewish stew).",
+    "keywords": [
+      "beef"
+    ]
+  },
+  {
+    "id": 175,
+    "page": 41,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for pomfret fish?",
+    "answer": "Classic pairings include lemon, arugula, coriander, and chermoula. Surprising pairings could be palm sugar and nam pla (fish sauce) for a sweet and sour contrast.",
+    "keywords": [
+      "pomfret",
+      "fish"
+    ]
+  },
+  {
+    "id": 176,
+    "page": 19,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What is the importance of gutting a whole round fish before cooking?",
+    "answer": "The guts of a whole round fish should be removed to ensure freshness and prevent decomposition. The belly (abdominal walls) of an ungutted fish should be smooth and show no signs of tearing. As the fish oses condition, the abdomen will look blown, and as the belly tears, the guts will be visible. Some fish, including mackerel, herring, sprats, trout, and seabass, are left ungutted but should be cleaned as soon as possible.",
+    "keywords": [
+      "importance",
+      "gutting",
+      "whole",
+      "round",
+      "fish",
+      "before"
+    ]
+  },
+  {
+    "id": 177,
+    "page": 67,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "What is a good substitute for moray eel in recipes?",
+    "answer": "A good substitute for moray eel in recipes could be conger eel, given that they belong to the same family and share similar characteristics such as a firm texture and strong, meaty flavor. Alternatively, other firm-fleshed fish like mackerel or swordfish can also be used depending on the specific recipe requirements.",
+    "keywords": [
+      "moray",
+      "eel"
+    ]
+  },
+  {
+    "id": 178,
+    "page": 106,
+    "split": "train",
+    "category": "Other Culinary",
+    "question": "What are some factors that affect the color and marbling of meat?",
+    "answer": "The color of meat varies according to diet, age, and maturation. Marbling, which refers to tiny flecks of fat throughout the muscle, makes meat succulent. Too much fat can make meat greasy, while very lean meat can dry out if not properly cooked. The color and marbling of meat can also be influenced by the animal's diet and rearing conditions, such as a grass diet and maturing process, which generally makes meat darker.",
+    "keywords": [
+      "factors",
+      "affect",
+      "color",
+      "marbling",
+      "meat"
+    ]
+  },
+  {
+    "id": 179,
+    "page": 87,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "How should live lobsters be prepared before cooking?",
+    "answer": "Live lobsters should be briefly frozen or stunned before boiling.",
+    "keywords": [
+      "live",
+      "lobsters",
+      "before"
+    ]
+  },
+  {
+    "id": 180,
+    "page": 121,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising pairings for lamb?",
+    "answer": "Classic pairings include rosemary, mint, garlic, and onions. Surprising pairings could be chocolate (for a sweet and savory dish), lavender, or apricot.",
+    "keywords": [
+      "lamb"
+    ]
+  },
+  {
+    "id": 181,
+    "page": 37,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for bass?",
+    "answer": "Classic pairings include Mediterranean flavors such as tomatoes, garlic, live garlic, red peppers, and herbs like parsley. Surprising pairings could include fermented black beans, sesame, dark soy, ginger, and a hint of aniseed from ingredients like Pernod.",
+    "keywords": [
+      "bass"
+    ]
+  },
+  {
+    "id": 182,
+    "page": 72,
+    "split": "train",
+    "category": "Other Culinary",
+    "question": "What is the unique texture of true sole?",
+    "answer": "True sole has a unique coarse skin texture similar to that of a cat's tongue if stroked from tail to head.",
+    "keywords": [
+      "unique",
+      "true",
+      "sole"
+    ]
+  },
+  {
+    "id": 183,
+    "page": 27,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for Morid Cod and Blue Cod?",
+    "answer": "Classic pairings include batter, capers, gherkins, parsley, and lemon. Surprising pairings could be smoked paprika, saffron, or even chocolate due to its subtle sweetness.",
+    "keywords": [
+      "morid",
+      "cod",
+      "blue"
+    ]
+  },
+  {
+    "id": 184,
+    "page": 25,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic pairings for Australian Whitings and what is its texture and flavor profile?",
+    "answer": "Classic pairings for Australian Whitings include olive oil butter, milk, parsley, and chervil. The fish has a white, firm, and sweet flesh.",
+    "keywords": [
+      "australian",
+      "whitings",
+      "profile"
+    ]
+  },
+  {
+    "id": 185,
+    "page": 99,
+    "split": "train",
+    "category": "Other Culinary",
+    "question": "What should I look out for when selecting haddock for Kedgeree?",
+    "answer": "Avoid haddock that has pink flesh and looks wet, as this may indicate deterioration. Opt for sweet fish with a pale straw color.",
+    "keywords": [
+      "look",
+      "selecting",
+      "haddock",
+      "kedgeree"
+    ]
+  },
+  {
+    "id": 186,
+    "page": 48,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What should one consider when cooking Escolar to avoid stomach irritation?",
+    "answer": "Eat only small quantities at a time. 'Deep-skinning' will remove most of the wax; grilling also helps to release it.",
+    "keywords": [
+      "one",
+      "consider",
+      "escolar",
+      "avoid",
+      "stomach",
+      "irritation"
+    ]
+  },
+  {
+    "id": 187,
+    "page": 40,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic flavor pairings for snapper?",
+    "answer": "Classic flavor pairings for snapper include soy, ginger, garlic, coriander, palm sugar, and nam pla.",
+    "keywords": [
+      "snapper"
+    ]
+  },
+  {
+    "id": 188,
+    "page": 73,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What are some key characteristics and uses of Brill fish according to the cookbook?",
+    "answer": "Brill fish has a superb fine, white, flaky texture and is best pan-fried, grilled, or roasted. It reaches a maximum length of 75cm and is found in the Eastern Atlantic, from Iceland to Morocco, through the Black Sea and the Mediterranean. Brill is also known as kite and pearl and has an equally fine, sweet flavour like turbot but is more flaky.",
+    "keywords": [
+      "uses",
+      "brill",
+      "fish",
+      "according",
+      "cookbook"
+    ]
+  },
+  {
+    "id": 189,
+    "page": 88,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic flavor pairings for slipper lobsters?",
+    "answer": "Butter, herbs such as tarragon, chives, and dill, garlic, citrus, lemon grass, soy sauce, chilli.",
+    "keywords": [
+      "slipper",
+      "lobsters"
+    ]
+  },
+  {
+    "id": 190,
+    "page": 109,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What is the recommended cooking method for very thin steaks (5mm or 1 inch) and how long should they be cooked?",
+    "answer": "For very thin steaks (5mm or 1 inch), a very hot pan is recommended with no additional fat, and they should be cooked for 1-2 minutes per side.",
+    "keywords": [
+      "recommended",
+      "method",
+      "very",
+      "thin",
+      "steaks",
+      "inch",
+      "long",
+      "cooked"
+    ]
+  },
+  {
+    "id": 191,
+    "page": 23,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising pairings for Pacific Cod in a fish and chips dish?",
+    "answer": "Classic pairing: Tartare sauce. Surprising pairing: Poaching or grilling instead of deep-frying.",
+    "keywords": [
+      "pacific",
+      "cod",
+      "fish",
+      "chips",
+      "dish"
+    ]
+  },
+  {
+    "id": 192,
+    "page": 88,
+    "split": "train",
+    "category": "Other Culinary",
+    "question": "What is a notable difference between prawns and shrimp in terms of availability?",
+    "answer": "In the UK and Australia, 'prawn' mostly refers to warm-water species, while 'shrimp' can refer to both cold and warm water species.",
+    "keywords": [
+      "notable",
+      "difference",
+      "between",
+      "prawns",
+      "shrimp",
+      "terms",
+      "availability"
+    ]
+  },
+  {
+    "id": 193,
+    "page": 116,
+    "split": "train",
+    "category": "Flavor Notes",
+    "question": "How does the rearing method of pigs affect the flavor and texture of pork?",
+    "answer": "The rearing method of pigs affects the flavor and texture of pork significantly. Outdoor-reared pigs produce darker, firmer meat with a more pronounced flavor and taste compared to intensively reared pigs, which are often pale and lean. Additionally, the breed of pig also influences the flavor and texture.",
+    "keywords": [
+      "rearing",
+      "method",
+      "pigs",
+      "affect",
+      "pork"
+    ]
+  },
+  {
+    "id": 194,
+    "page": 34,
+    "split": "train",
+    "category": "Substitutes",
+    "question": "What are some alternatives to wolf fish and what are their characteristics?",
+    "answer": "Alternatives to wolf fish include rabbit fish and surgeon fish. These fish are mild, delicate, and white with firm flesh. They can be cooked in various ways such as grilling, pan-frying, baking, or adding to curries and stews. Rabbit fish and surgeon fish are often found in marine tropical waters and are known for their colorful appearance and decorative patterns, making them popular in aquariums.",
+    "keywords": [
+      "alternatives",
+      "wolf",
+      "fish"
+    ]
+  },
+  {
+    "id": 195,
+    "page": 65,
+    "split": "train",
+    "category": "Flavor Pairings",
+    "question": "What are the key flavor notes of baked salmon and how can they be paired with other ingredients?",
+    "answer": "Baked salmon has well-developed flavors, iron-grey skin along the back with black specks. It can be paired with a piquant green salsa verde made from herbs like basil, mint, and parsley, along with capers, garlic, anchovies, mustard, and olive oil.",
+    "keywords": [
+      "notes",
+      "baked",
+      "salmon",
+      "paired",
+      "ingredients"
+    ]
+  },
+  {
+    "id": 196,
+    "page": 116,
+    "split": "train",
+    "category": "Classic Dishes",
+    "question": "What are some classic recipes that involve pork?",
+    "answer": "Classic recipes that involve pork include Swedish meatballs, pork a la normande, sweet and sour pork, maple-barbecued spare ribs, rostinciana, and rost suckling pig.",
+    "keywords": [
+      "involve",
+      "pork"
+    ]
+  },
+  {
+    "id": 197,
+    "page": 122,
+    "split": "train",
+    "category": "Prep & Technique",
+    "question": "What is the best cooking method for a bone-in hind leg of lamb and what are the timings?",
+    "answer": "The best cooking method for a bone-in hind leg of lamb is roasting. The timings are not explicitly stated, but the recipe suggests that after roasting, the meat should rest for 5 minutes.",
+    "keywords": [
+      "method",
+      "bone",
+      "hind",
+      "leg",
+      "lamb",
+      "timings"
+    ]
+  },
+  {
+    "id": 198,
+    "page": 86,
+    "split": "train",
+    "category": "Classic Dishes",
+    "question": "What is the classic recipe for Rock Spiny Lobster Bisque?",
+    "answer": "To make Rock Spiny Lobster Bisque, boil or steam the whole lobster, then cook the tails and add them to soups and stews. Dice and stir-fry the cooked meat and use it in soups and stews.",
+    "keywords": [
+      "rock",
+      "spiny",
+      "lobster",
+      "bisque"
+    ]
+  },
+  {
+    "id": 199,
+    "page": 118,
+    "split": "test",
+    "category": "Classic Dishes",
+    "question": "Can you suggest a classic recipe using pork and what are the key ingredients?",
+    "answer": "A classic recipe using pork is Swedish meatballs. The key ingredients are 400g (14oz) lean minced pork, 60g (2oz) fresh breadcrumbs, 1 small onion finely chopped, tsp freshly grated nutmeg, 60g (2oz) butter, and salt and freshly ground black pepper.",
+    "keywords": [
+      "using",
+      "pork",
+      "ingredients"
+    ]
+  },
+  {
+    "id": 200,
+    "page": 62,
+    "split": "test",
+    "category": "Flavor Pairings",
+    "question": "What are some classic flavor pairings for trout?",
+    "answer": "Classic flavor pairings for trout include white wine vinegar, butter, lemon, chives, almonds, hazelnuts, breadcrumbs, Serrano ham, and almonds.",
+    "keywords": [
+      "trout"
+    ]
+  },
+  {
+    "id": 201,
+    "page": 19,
+    "split": "test",
+    "category": "Other Culinary",
+    "question": "How do you cut steaks from a whole fish?",
+    "answer": "Fish steaks are a versatile cut that is quick and easy to cook, particularly when grilled. This technique can only be used on larger round fish, not small or flat specimens. Fish such as salmon, tuna, and swordfish are particularly good for cutting into steaks. The skin is left on steaks but the fish should be trimmed of any fins before being sliced.",
+    "keywords": [
+      "cut",
+      "steaks",
+      "whole",
+      "fish"
+    ]
+  },
+  {
+    "id": 202,
+    "page": 109,
+    "split": "test",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising ingredient pairings for steaks and chops based on the given text?",
+    "answer": "Classic pairings include grilling on a barbecue or pan-frying with a hot, ridged cast-iron griddle. Surprising pairings might be browning the meat before cooking and placing thicker steaks at a 45° angle to create a pattern.",
+    "keywords": [
+      "ingredient",
+      "steaks",
+      "chops",
+      "given",
+      "text"
+    ]
+  },
+  {
+    "id": 203,
+    "page": 50,
+    "split": "test",
+    "category": "Flavor Pairings",
+    "question": "What are some classic flavor pairings for swordfish and marlin?",
+    "answer": "Classic flavor pairings for swordfish and marlin include basil, rosemary, coriander, cumin, paprika, citrus flavors, olive oil, sesame oil, and warm spices like mesquite smoking chips.",
+    "keywords": [
+      "swordfish",
+      "marlin"
+    ]
+  },
+  {
+    "id": 204,
+    "page": 29,
+    "split": "test",
+    "category": "Substitutes",
+    "question": "Can you suggest a substitute for bream in a recipe?",
+    "answer": "Red sea bream (Pagrus major) can be used as a substitute for bream. It has a similar delicate texture and can be prepared using the same methods and seasonings.",
+    "keywords": [
+      "bream"
+    ]
+  },
+  {
+    "id": 205,
+    "page": 105,
+    "split": "test",
+    "category": "Flavor Pairings",
+    "question": "What are some classic flavor notes for veal that can be paired with beef?",
+    "answer": "veal has a mild, tender flavor that pairs well with herbs like thyme and rosemary, and ingredients such as mushrooms and root vegetables.",
+    "keywords": [
+      "notes",
+      "veal",
+      "paired",
+      "beef"
+    ]
+  },
+  {
+    "id": 206,
+    "page": 89,
+    "split": "test",
+    "category": "Prep & Technique",
+    "question": "Can you provide a culinary tip from this recipe for preparing prawns?",
+    "answer": "When preparing the prawns, heat olive oil in a frying pan and fry them over a high heat for 1-2 minutes, or until they turn pink. This ensures the prawns are cooked through while maintaining their freshness and texture.",
+    "keywords": [
+      "provide",
+      "tip",
+      "preparing",
+      "prawns"
+    ]
+  },
+  {
+    "id": 207,
+    "page": 129,
+    "split": "test",
+    "category": "Flavor Notes",
+    "question": "What are some complementary flavors for spatchcocked poultry?",
+    "answer": "Complementary flavors include spicy ingredients such as chillies, vegetables such as sweet peppers, or fruits such as raisins.",
+    "keywords": [
+      "complementary",
+      "flavors",
+      "spatchcocked",
+      "poultry"
+    ]
+  },
+  {
+    "id": 208,
+    "page": 123,
+    "split": "test",
+    "category": "Other Culinary",
+    "question": "What is the recommended internal temperature for medium-rare lamb/mutton?",
+    "answer": "The recommended internal temperature for medium-rare lamb/mutton is 63°C (145°F).",
+    "keywords": [
+      "recommended",
+      "internal",
+      "temperature",
+      "medium",
+      "rare",
+      "lamb",
+      "mutton"
+    ]
+  },
+  {
+    "id": 209,
+    "page": 101,
+    "split": "test",
+    "category": "Substitutes",
+    "question": "What are some substitutes for salt cod in this recipe?",
+    "answer": "Alaskan pollock can be used as a substitute for salt cod. It has a milder flavor than salt cod but requires a longer soak before use.",
+    "keywords": [
+      "substitutes",
+      "salt",
+      "cod"
+    ]
+  },
+  {
+    "id": 210,
+    "page": 56,
+    "split": "test",
+    "category": "Classic Dishes",
+    "question": "What are some classic recipes for catfish?",
+    "answer": "Classic recipes for catfish include Southern deep-fried catfish, corn meal; pecel lele; ikan kele; cuts live; whole; fillets; fresh or frozen portions.",
+    "keywords": [
+      "catfish"
+    ]
+  },
+  {
+    "id": 211,
+    "page": 128,
+    "split": "test",
+    "category": "Substitutes",
+    "question": "What are some substitutes for chicken drumsticks in recipes?",
+    "answer": "You can substitute chicken thighs, breast pieces, or even use ground chicken if you want to keep the dish moist but reduce the fat content.",
+    "keywords": [
+      "substitutes",
+      "chicken",
+      "drumsticks"
+    ]
+  },
+  {
+    "id": 212,
+    "page": 64,
+    "split": "test",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for Atlantic salmon?",
+    "answer": "Classic pairings include lemon, butter, dill, samphire, tarragon, ginger, sorrel, and ketchup. Surprising pairings could include smoked kelp (kelp), miso (ketcap manis), and even chocolate (for a dessert dish).",
+    "keywords": [
+      "atlantic",
+      "salmon"
+    ]
+  },
+  {
+    "id": 213,
+    "page": 92,
+    "split": "test",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising pairing flavors for squid?",
+    "answer": "Classic pairings for squid include lemon and chilli. Surprising pairings could be squid with sweet fruits like pineapple or mango, or pairing it with chocolate for a dessert application.",
+    "keywords": [
+      "pairing",
+      "flavors",
+      "squid"
+    ]
+  },
+  {
+    "id": 214,
+    "page": 84,
+    "split": "test",
+    "category": "Flavor Pairings",
+    "question": "What are some classic and surprising flavor pairings for oysters?",
+    "answer": "Classic pairings include red wine vinegar, Tabasco, lemon juice, anchovy essence, and butter. Surprising pairings might include cucumber, fruity, earthy, and coppery flavors.",
+    "keywords": [
+      "oysters"
+    ]
+  },
+  {
+    "id": 215,
+    "page": 51,
+    "split": "test",
+    "category": "Prep & Technique",
+    "question": "How should fresh anchovies be prepared?",
+    "answer": "Fresh anchovies should be gutted and boned, washed, and pan-fried quickly as they do not keep well.",
+    "keywords": [
+      "fresh",
+      "anchovies"
+    ]
+  },
+  {
+    "id": 216,
+    "page": 43,
+    "split": "test",
+    "category": "Prep & Technique",
+    "question": "How should monkfish be cooked to best showcase its flavor and texture?",
+    "answer": "Monkfish can be cooked by pan-frying, poaching, roasting, grilling, or stir-frying to best showcase its meaty texture and ability to hold robust flavors. The cheeks are particularly sweet and perfect for stir-frying.",
+    "keywords": [
+      "monkfish",
+      "cooked",
+      "showcase"
+    ]
+  },
+  {
+    "id": 217,
+    "page": 41,
+    "split": "test",
+    "category": "Prep & Technique",
+    "question": "How should pomfret fillets be prepared for a crispy texture?",
+    "answer": "Pomfret fillets should be seasoned and then pan-fried, baked, or grilled to achieve a crispy texture.",
+    "keywords": [
+      "pomfret",
+      "fillets",
+      "crispy"
+    ]
+  },
+  {
+    "id": 218,
+    "page": 123,
+    "split": "test",
+    "category": "Other Culinary",
+    "question": "How long should a leg joint be roasted in the oven?",
+    "answer": "A leg joint should be roasted for 25-30 minutes for bone-in or boneless, or for 1 hour for bone-in or boneless.",
+    "keywords": [
+      "long",
+      "leg",
+      "joint",
+      "roasted",
+      "oven"
+    ]
+  },
+  {
+    "id": 219,
+    "page": 82,
+    "split": "test",
+    "category": "Flavor Pairings",
+    "question": "What is the flavor profile of scallops and what are some classic pairing suggestions?",
+    "answer": "Scallops have a sweet seafood taste with a tender, succulent texture and a greater depth of flavor. Classic pairings include bacon, chorizo, red peppers, red onions, olive oil, black beans, spring onions, sesame oil, and chili.",
+    "keywords": [
+      "profile",
+      "scallops",
+      "pairing"
+    ]
+  },
+  {
+    "id": 220,
+    "page": 77,
+    "split": "test",
+    "category": "Flavor Pairings",
+    "question": "What are some classic flavor pairings for shellfish in European cuisine?",
+    "answer": "Classic herb partnerships with shellfish in European cuisine include parsley, thyme, bay leaf, tarragon, chervil, and chives.",
+    "keywords": [
+      "shellfish",
+      "european",
+      "cuisine"
+    ]
+  },
+  {
+    "id": 221,
+    "page": 68,
+    "split": "test",
+    "category": "Classic Dishes",
+    "question": "What are some classic recipes for skate and what are the key ingredients in them?",
+    "answer": "A classic recipe for skate is Skate with Beurre Noir and Capers. The key ingredients include flour, vinegar, capers, sea urchin, and butter.",
+    "keywords": [
+      "skate",
+      "ingredients",
+      "them"
+    ]
+  }
+]

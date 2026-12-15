@@ -1,5 +1,38 @@
 import { FormEvent, useEffect, useState } from "react";
-import { BookOpen, Check, ChefHat, FileScan, Flame, Link2, Plus, Send, Shuffle, Sparkles, X } from "lucide-react";
+import {
+  AlertTriangle,
+  BookOpen,
+  Check,
+  ChefHat,
+  ChevronDown,
+  ChevronUp,
+  ClipboardCopy,
+  Compass,
+  FileScan,
+  Flame,
+  HelpCircle,
+  Lightbulb,
+  Link2,
+  Plus,
+  Printer,
+  Send,
+  ShieldCheck,
+  Shuffle,
+  Sparkles,
+  X,
+} from "lucide-react";
+import {
+  DIETARY_FILTERS,
+  DietaryFilter,
+  MODEL_FACTS,
+  TRAINED_LESSONS,
+  TrainedLesson,
+  buildSmartAskResult,
+  buildSmartIngredientProfile,
+  buildSmartPairBridge,
+  getDietaryConflict,
+  getSafeDietarySubstitute,
+} from "./data/trainedModelHelper";
 
 interface Citation {
   index: number;
@@ -16,6 +49,7 @@ interface QueryResponse {
   abstained: boolean;
   citations: Citation[];
   timings_ms: Record<string, number>;
+  matchedTerms?: string[];
 }
 
 interface OCRStats {
@@ -424,6 +458,50 @@ const DEMO_CATALOG: FlavorFamily[] = [
         substitutes: ["Goose", "Dark-meat Chicken"],
         tip: "Score skin without piercing meat and render slowly from a cold pan before searing.",
       },
+      {
+        name: "Bream",
+        notes: ["sweet", "delicate", "clean"],
+        top_pairings: ["Fennel", "Dill", "Tarragon"],
+        surprising: [
+          { ingredient: "Matcha", affinity: 0.79, bridge: "Grassy bitterness lifts sweet white flesh" },
+          { ingredient: "Smoked Paprika", affinity: 0.82, bridge: "Warm smoke accents crisp pan-fried skin" },
+        ],
+        substitutes: ["Sea Bass", "Snapper"],
+        tip: "Trim sharp dorsal and anal fin points before scaling; best simply pan-fried, grilled, or baked.",
+      },
+      {
+        name: "Cuttlefish",
+        notes: ["briny", "sweet", "tender"],
+        top_pairings: ["Garlic", "Parsley", "Lemon"],
+        surprising: [
+          { ingredient: "Chili", affinity: 0.85, bridge: "Clean heat brightens sweet cephalopod ink & flesh" },
+          { ingredient: "Fennel", affinity: 0.83, bridge: "Anise crunch balances slow-braised tenderness" },
+        ],
+        substitutes: ["Squid", "Octopus"],
+        tip: "Casserole slowly and extensively; pan-frying for more than a minute toughens it and dulls translucency.",
+      },
+      {
+        name: "Mussels",
+        notes: ["briny", "sweet", "oceanic"],
+        top_pairings: ["Garlic", "Butter", "Fennel"],
+        surprising: [
+          { ingredient: "Lemongrass", affinity: 0.86, bridge: "Citrusy aromatics lift steamed shellfish broth" },
+          { ingredient: "Ginger", affinity: 0.84, bridge: "Warm spice cuts creamy mussel liquor" },
+        ],
+        substitutes: ["Clams", "Oysters"],
+        tip: "Steam briefly with white wine, garlic, and herbs until shells just open.",
+      },
+      {
+        name: "Mutton",
+        notes: ["rich", "deep", "savory"],
+        top_pairings: ["Rosemary", "Garlic", "Cumin"],
+        surprising: [
+          { ingredient: "Cardamom", affinity: 0.87, bridge: "Warm spice shines in slow rogan josh & biryani" },
+          { ingredient: "Mint", affinity: 0.84, bridge: "Cooling lift against rich slow-braised fat" },
+        ],
+        substitutes: ["Lamb Shoulder", "Goat"],
+        tip: "Braise, pot-roast, or grill slowly over longer periods for maximum flavor and tenderness.",
+      },
     ],
   },
 ];
@@ -549,7 +627,9 @@ function FlavorWheelSvg({
           </>
         ) : (
           <span className="text-zinc-500">
-            Hover any ingredient node to inspect its flavor bridge, or click to explore it.
+            Hover any bubble to see <strong>why</strong> they pair; click it to explore that ingredient.{" "}
+            <span className="text-blue-800 font-medium">Solid blue = Classic</span> ·{" "}
+            <span className="text-amber-700 font-medium">Dashed amber = Surprising</span>.
           </span>
         )}
       </div>
@@ -558,8 +638,15 @@ function FlavorWheelSvg({
 }
 
 export default function App() {
-  const [tab, setTab] = useState<"chef" | "thesaurus" | "ask" | "ocr">("chef");
+  const [tab, setTab] = useState<"chef" | "thesaurus" | "ask" | "how">("chef");
   const [demoMode, setDemoMode] = useState(false);
+
+  // How It Works interactive state
+  const [activeStep, setActiveStep] = useState<number>(0);
+  const [lessonCategory, setLessonCategory] = useState<string>("All");
+  const [lessonSearch, setLessonSearch] = useState<string>("");
+  const [showScanDetails, setShowScanDetails] = useState<boolean>(false);
+  const [showDishHelper, setShowDishHelper] = useState<boolean>(true);
 
   // Ask state
   const [query, setQuery] = useState("");
@@ -591,6 +678,38 @@ export default function App() {
   });
   const [dishMethod, setDishMethod] = useState<"Roast" | "Braise" | "Crudo" | "Pastry" | "Broth">("Braise");
   const [copiedLink, setCopiedLink] = useState(false);
+
+  // Feature #4: Station Prep Card state
+  const [showPrepCard, setShowPrepCard] = useState(false);
+  const [dishRoles, setDishRoles] = useState<Record<string, string>>({});
+  const [platingNote, setPlatingNote] = useState("");
+  const [copiedPrepCard, setCopiedPrepCard] = useState(false);
+
+  // Feature #5: Dietary & Allergen Filter state
+  const [dietaryFilters, setDietaryFilters] = useState<DietaryFilter[]>([]);
+
+  function toggleDietaryFilter(id: DietaryFilter) {
+    setDietaryFilters((prev) => (prev.includes(id) ? prev.filter((f) => f !== id) : [...prev, id]));
+  }
+
+  function copyPrepCardText() {
+    const sensory = computeSensoryProfile(dishPalette)
+      .map((s) => `${s.label}: ${s.value}/10`)
+      .join(" | ");
+    const lines = [
+      `STATION PREP CARD — ${dishMethod.toUpperCase()}`,
+      `Ingredients (${dishPalette.length}/5):`,
+      ...dishPalette.map((item) => `  - ${item} [${dishRoles[item] || "Component"}]`),
+      `Flavor Families: ${dishAnalysis.families.join(", ") || "None"}`,
+      `Concept: ${dishAnalysis.concept}`,
+      `Chef's Balance Note: ${dishAnalysis.hint}`,
+      `Taste Profile: ${sensory}`,
+      ...(platingNote.trim() ? [`Plating Note: ${platingNote.trim()}`] : []),
+    ];
+    void navigator.clipboard?.writeText(lines.join("\n"));
+    setCopiedPrepCard(true);
+    setTimeout(() => setCopiedPrepCard(false), 1800);
+  }
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -632,39 +751,7 @@ export default function App() {
   async function lookupFlavor(name: string, deepAnalyze = false) {
     setIngredient(name);
     if (demoMode) {
-      const found = catalog.flatMap((f) => f.ingredients).find((i) => i.name.toLowerCase() === name.toLowerCase());
-      if (found) {
-        setProfile({
-          ...DEMO_PROFILE,
-          ingredient: found.name,
-          flavor_notes: found.notes,
-          classic_pairings: found.top_pairings.map((p, idx) => ({
-            ingredient: p,
-            affinity: Number((0.94 - idx * 0.04).toFixed(2)),
-            bridge: `Shared ${found.notes[0] ?? "aromatic"} notes`,
-          })),
-          surprising_pairings: found.surprising ?? DEMO_PROFILE.surprising_pairings,
-          substitutes: found.substitutes ?? DEMO_PROFILE.substitutes,
-          culinary_tip: found.tip ?? DEMO_PROFILE.culinary_tip,
-        });
-      } else {
-        setProfile({
-          ...DEMO_PROFILE,
-          ingredient: name,
-          flavor_notes: ["aromatic", "savory", "balanced"],
-          classic_pairings: [
-            { ingredient: "Garlic", affinity: 0.89, bridge: "Savory aromatic backbone" },
-            { ingredient: "Lemon", affinity: 0.87, bridge: "Bright acid lift" },
-            { ingredient: "Thyme", affinity: 0.84, bridge: "Woody herbal framing" },
-          ],
-          surprising_pairings: [
-            { ingredient: "Miso", affinity: 0.8, bridge: "Deep umami finish" },
-            { ingredient: "Honey", affinity: 0.77, bridge: "Glaze balance" },
-          ],
-          substitutes: [],
-          culinary_tip: `Pair ${name} with a contrasting bright acid or toasted spice to make its aromatics pop.`,
-        });
-      }
+      setProfile(buildSmartIngredientProfile(name, catalog, DEMO_PROFILE));
       return;
     }
     setLoading(true);
@@ -683,15 +770,7 @@ export default function App() {
   async function handlePairCheck(e: FormEvent) {
     e.preventDefault();
     if (demoMode) {
-      setPairResult({
-        ingredient_a: pairA,
-        ingredient_b: pairB,
-        compatibility_score: 0.92,
-        shared_notes: ["floral", "warm spice"],
-        explanation: `${pairA} and ${pairB} share sweet floral aromatics that amplify rice, custards, and slow-braised dishes.`,
-        suggested_dish: `${pairA} & ${pairB} infused pilaf`,
-        citations: DEMO_PROFILE.citations,
-      });
+      setPairResult(buildSmartPairBridge(pairA, pairB, catalog));
       return;
     }
     setLoading(true);
@@ -710,15 +789,15 @@ export default function App() {
   async function handleAsk(e: FormEvent) {
     e.preventDefault();
     if (!query.trim() || loading) return;
+    await submitAskQuery(query);
+  }
+
+  async function submitAskQuery(questionText: string) {
+    const trimmed = questionText.trim();
+    if (!trimmed) return;
+    setQuery(trimmed);
     if (demoMode) {
-      setResponse({
-        query,
-        answer:
-          "The CookBook of Ingredients notes that saffron threads (Crocus sativus) should be steeped in warm liquid for 15 minutes before adding to dishes [1].",
-        abstained: false,
-        citations: DEMO_PROFILE.citations,
-        timings_ms: { embed_ms: 11.4, retrieve_ms: 6.2, generate_ms: 410.8, total_ms: 428.4 },
-      });
+      setResponse(buildSmartAskResult(trimmed));
       return;
     }
     setLoading(true);
@@ -726,7 +805,7 @@ export default function App() {
       const res = await fetch("/api/v1/query", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query }),
+        body: JSON.stringify({ query: trimmed }),
       });
       setResponse((await res.json()) as QueryResponse);
     } finally {
@@ -857,44 +936,78 @@ export default function App() {
     <div className="max-w-5xl mx-auto px-5 py-8 space-y-6">
       <header className="border-b border-stone-200 pb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <BookOpen className="w-5 h-5 text-blue-800" />
-          <h1 className="text-lg font-bold">Flavor Thesaurus &amp; Cookbook RAG</h1>
-          {demoMode && tab !== "chef" && (
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200">
-              Interactive Demo Mode
-            </span>
-          )}
+          <BookOpen className="w-5 h-5 text-blue-800 shrink-0" />
+          <div>
+            <div className="flex items-center gap-2 flex-wrap">
+              <h1 className="text-lg font-bold">Chef&apos;s Flavor &amp; Ingredient Studio</h1>
+              {demoMode && (
+                <span className="text-[11px] px-2 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200">
+                  {MODEL_FACTS.totalLessons} Trained Lessons Loaded
+                </span>
+              )}
+            </div>
+            <p className="text-xs text-zinc-500">
+              Plain-English pairing, substitute &amp; technique guide from <em>{MODEL_FACTS.cookbookTitle}</em>
+            </p>
+          </div>
         </div>
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => setTab("chef")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 ${tab === "chef" ? "bg-blue-800 text-white" : "bg-white border border-stone-200"}`}
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 ${tab === "chef" ? "bg-blue-800 text-white" : "bg-white border border-stone-200 hover:border-blue-400"}`}
           >
-            <ChefHat className="w-3.5 h-3.5" /> Chef&apos;s Flavor Guide
+            <ChefHat className="w-3.5 h-3.5" /> Chef&apos;s Dish Builder
           </button>
           <button
             onClick={() => setTab("thesaurus")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium ${tab === "thesaurus" ? "bg-blue-800 text-white" : "bg-white border border-stone-200"}`}
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 ${tab === "thesaurus" ? "bg-blue-800 text-white" : "bg-white border border-stone-200 hover:border-blue-400"}`}
           >
-            AI Pairing Lab
+            <Sparkles className="w-3.5 h-3.5" /> Pairings &amp; Substitutes
           </button>
           <button
             onClick={() => setTab("ask")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium ${tab === "ask" ? "bg-blue-800 text-white" : "bg-white border border-stone-200"}`}
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 ${tab === "ask" ? "bg-blue-800 text-white" : "bg-white border border-stone-200 hover:border-blue-400"}`}
           >
-            Ask Cookbook
+            <Send className="w-3.5 h-3.5" /> Ask Cookbook AI
           </button>
           <button
-            onClick={() => setTab("ocr")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium ${tab === "ocr" ? "bg-blue-800 text-white" : "bg-white border border-stone-200"}`}
+            onClick={() => setTab("how")}
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 ${tab === "how" ? "bg-amber-600 text-white" : "bg-amber-50 text-amber-900 border border-amber-200 hover:border-amber-400"}`}
           >
-            OCR Inspector
+            <HelpCircle className="w-3.5 h-3.5" /> How It Works
           </button>
         </div>
       </header>
 
       {tab === "chef" && (
         <div className="space-y-6">
+          {showDishHelper && (
+            <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div className="flex items-start gap-2.5">
+                <Lightbulb className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                <div className="text-stone-700">
+                  <strong>New here?</strong> Pick up to 5 ingredients below to see how their tastes balance on the tongue
+                  (<em>Sweet, Bright, Earthy, Spice, Herbal, Umami</em>). Click any ingredient name to inspect its pairing
+                  wheel, or{" "}
+                  <button
+                    type="button"
+                    onClick={() => setTab("how")}
+                    className="underline font-semibold text-blue-800 hover:text-blue-900"
+                  >
+                    see how our Chef AI learned from the cookbook →
+                  </button>
+                </div>
+              </div>
+              <button
+                type="button"
+                aria-label="Dismiss tip"
+                onClick={() => setShowDishHelper(false)}
+                className="text-zinc-400 hover:text-zinc-700"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          )}
           <section className="p-5 rounded-2xl bg-gradient-to-br from-blue-50/70 via-white to-amber-50/50 border border-stone-200 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -909,7 +1022,18 @@ export default function App() {
                   Combine ingredients from different flavor families to test balance, contrast, and dish concepts.
                 </p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
+                <button
+                  type="button"
+                  onClick={() => setShowPrepCard((prev) => !prev)}
+                  className={`px-3 py-1.5 rounded-lg border text-xs font-semibold inline-flex items-center gap-1.5 ${
+                    showPrepCard
+                      ? "bg-blue-800 text-white border-blue-800"
+                      : "bg-white border-stone-300 hover:border-blue-500 text-stone-800"
+                  }`}
+                >
+                  <Printer className="w-3.5 h-3.5" /> Prep Card
+                </button>
                 <button
                   type="button"
                   onClick={copyShareLink}
@@ -1030,6 +1154,92 @@ export default function App() {
                 </div>
               </div>
             )}
+
+            {dietaryFilters.length > 0 &&
+              (() => {
+                const conflicts = dishPalette
+                  .map((item) => ({ item, reason: getDietaryConflict(item, dietaryFilters) }))
+                  .filter((c): c is { item: string; reason: string } => Boolean(c.reason));
+                if (conflicts.length === 0) return null;
+                return (
+                  <div className="p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs space-y-1.5">
+                    <div className="font-bold text-amber-900 flex items-center gap-1.5">
+                      <AlertTriangle className="w-3.5 h-3.5 text-amber-700" />
+                      Dietary Filter Alert
+                    </div>
+                    <ul className="space-y-1 text-stone-700">
+                      {conflicts.map((c) => (
+                        <li key={c.item}>
+                          <strong>{c.item}</strong> ({c.reason}) — Suggested swap:{" "}
+                          <span className="text-blue-800 font-medium">{getSafeDietarySubstitute(c.item)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })()}
+
+            {showPrepCard && dishPalette.length > 0 && (
+              <div className="p-4 rounded-xl bg-white border-2 border-blue-200 space-y-3 print:border-stone-400">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-2">
+                  <div>
+                    <div className="text-xs font-bold text-blue-900 uppercase tracking-wide">
+                      Station Prep Card · {dishMethod}
+                    </div>
+                    <div className="text-[11px] text-zinc-500">
+                      Assign kitchen roles and copy or print for the pass.
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 print:hidden">
+                    <button
+                      type="button"
+                      onClick={copyPrepCardText}
+                      className="px-2.5 py-1 rounded-lg bg-blue-800 text-white text-xs font-semibold inline-flex items-center gap-1"
+                    >
+                      {copiedPrepCard ? <Check className="w-3 h-3" /> : <ClipboardCopy className="w-3 h-3" />}
+                      {copiedPrepCard ? "Copied!" : "Copy Card"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => window.print()}
+                      className="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold inline-flex items-center gap-1"
+                    >
+                      <Printer className="w-3 h-3" /> Print
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  {dishPalette.map((item) => (
+                    <div
+                      key={item}
+                      className="p-2 rounded-lg bg-stone-50 border border-stone-200 flex items-center justify-between gap-2"
+                    >
+                      <span className="font-semibold text-stone-900">{item}</span>
+                      <select
+                        value={dishRoles[item] || "Component"}
+                        onChange={(e) => setDishRoles((prev) => ({ ...prev, [item]: e.target.value }))}
+                        className="px-2 py-0.5 rounded border border-stone-300 bg-white text-[11px]"
+                      >
+                        <option value="Main">Main</option>
+                        <option value="Base">Base</option>
+                        <option value="Aromatic">Aromatic</option>
+                        <option value="Acid">Acid / Lift</option>
+                        <option value="Finish">Finish / Garnish</option>
+                        <option value="Component">Component</option>
+                      </select>
+                    </div>
+                  ))}
+                </div>
+
+                <input
+                  className="w-full px-3 py-1.5 rounded-lg border border-stone-300 text-xs"
+                  placeholder="Optional plating / service note (e.g. 'Serve warm in shallow bowl, finish with lemon zest')..."
+                  value={platingNote}
+                  onChange={(e) => setPlatingNote(e.target.value)}
+                />
+              </div>
+            )}
           </section>
 
           <section className="p-5 rounded-2xl bg-white border border-stone-200 space-y-4">
@@ -1048,7 +1258,7 @@ export default function App() {
               />
             </div>
 
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               {["All", ...catalog.map((f) => f.family)].map((fam) => (
                 <button
                   key={fam}
@@ -1063,6 +1273,29 @@ export default function App() {
                   {fam}
                 </button>
               ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-stone-100">
+              <span className="text-[11px] font-semibold text-zinc-500 inline-flex items-center gap-1 mr-1">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" /> Dietary Filters:
+              </span>
+              {DIETARY_FILTERS.map((df) => {
+                const active = dietaryFilters.includes(df.id);
+                return (
+                  <button
+                    key={df.id}
+                    type="button"
+                    onClick={() => toggleDietaryFilter(df.id)}
+                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${
+                      active
+                        ? "bg-emerald-700 text-white border-emerald-700"
+                        : "bg-white text-zinc-700 border-stone-200 hover:border-emerald-500"
+                    }`}
+                  >
+                    {df.label}
+                  </button>
+                );
+              })}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -1086,13 +1319,17 @@ export default function App() {
                         {visibleIngredients.map((item) => {
                           const isSelected = ingredient.toLowerCase() === item.name.toLowerCase();
                           const inDish = dishPalette.some((d) => d.toLowerCase() === item.name.toLowerCase());
+                          const conflict = getDietaryConflict(item.name, dietaryFilters);
                           return (
                             <div
                               key={item.name}
+                              title={conflict ?? undefined}
                               className={`inline-flex items-center rounded-lg border text-xs font-medium overflow-hidden transition-colors ${
                                 isSelected
                                   ? "bg-blue-800 text-white border-blue-800"
-                                  : "bg-white text-zinc-800 border-stone-200 hover:border-blue-500"
+                                  : conflict
+                                    ? "bg-stone-100 text-zinc-400 border-stone-200 opacity-60"
+                                    : "bg-white text-zinc-800 border-stone-200 hover:border-blue-500"
                               }`}
                             >
                               <button
@@ -1182,7 +1419,6 @@ export default function App() {
                     <ul className="mt-1.5 space-y-2 text-xs">
                       {profile.classic_pairings.map((p) => {
                         const score10 = (p.affinity * 10).toFixed(1);
-                        const kitchenFreq = Math.min(9.9, p.affinity * 10 + 0.3).toFixed(1);
                         return (
                           <li key={p.ingredient} className="p-2 rounded-lg bg-stone-50 border border-stone-200 flex items-center justify-between gap-2">
                             <div className="space-y-0.5">
@@ -1198,7 +1434,7 @@ export default function App() {
                                   {score10}/10
                                 </span>
                                 <span className="text-[10px] text-zinc-500">
-                                  Aroma {score10} · Kitchen {kitchenFreq}
+                                  Compatibility Score
                                 </span>
                               </div>
                               <div className="text-[11px] text-zinc-600">{p.bridge}</div>
@@ -1283,42 +1519,51 @@ export default function App() {
         <div className="space-y-6">
           <section className="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 flex flex-wrap items-center justify-between gap-3 text-xs">
             <div>
-              <div className="font-bold text-blue-900">Fine-Tuned Cloud Model &amp; Distilled Dataset on Hugging Face</div>
-              <div className="text-zinc-600">
-                Trained on free Google Colab T4 GPU with Unsloth QLoRA from The CookBook of Ingredients.
+              <div className="font-bold text-blue-900">
+                Powered by Our Trained Chef AI ({MODEL_FACTS.totalLessons} Culinary Lessons)
+              </div>
+              <div className="text-zinc-600 mt-0.5">
+                Learned from {MODEL_FACTS.uniquePages} pages (pp. {MODEL_FACTS.pageMin}–{MODEL_FACTS.pageMax}) of{" "}
+                <em>{MODEL_FACTS.cookbookTitle}</em> — covering pairings, substitutes, and prep tips.
               </div>
             </div>
             <div className="flex flex-wrap gap-2">
               <a
-                href="https://huggingface.co/melvincarassco/chef-flavor-qwen2.5-3b"
+                href={`https://huggingface.co/${MODEL_FACTS.modelId}`}
                 target="_blank"
                 rel="noreferrer"
                 className="px-3 py-1.5 rounded-lg bg-blue-800 text-white font-semibold hover:bg-blue-900"
               >
-                Model: chef-flavor-qwen2.5-3b
+                Trained Model (HF)
               </a>
               <a
-                href="https://huggingface.co/datasets/melvincarassco/cookbook-flavor-dataset"
+                href={`https://huggingface.co/datasets/${MODEL_FACTS.datasetId}`}
                 target="_blank"
                 rel="noreferrer"
                 className="px-3 py-1.5 rounded-lg bg-white border border-blue-300 text-blue-900 font-semibold hover:bg-blue-100"
               >
-                Dataset: cookbook-flavor-dataset
+                {MODEL_FACTS.totalLessons} Training Lessons
               </a>
             </div>
           </section>
 
           <section className="p-5 rounded-2xl bg-white border border-stone-200 space-y-4">
+            <div>
+              <h2 className="text-sm font-bold text-stone-900">Ingredient &amp; Substitute Lookup</h2>
+              <p className="text-xs text-zinc-500">
+                Type any ingredient (including seafood &amp; meats from the book like <em>Bream, Cuttlefish, Oysters, Mutton, Saffron</em>) to see its flavor notes, pairings, and substitutes.
+              </p>
+            </div>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
                 void lookupFlavor(ingredient);
               }}
-              className="flex gap-2"
+              className="flex flex-wrap gap-2"
             >
               <input
-                className="flex-1 px-3 py-2 rounded-lg border border-stone-300 text-sm"
-                placeholder="Enter an ingredient (e.g. Saffron, Cardamom, Fennel, Mango)..."
+                className="flex-1 min-w-[200px] px-3 py-2 rounded-lg border border-stone-300 text-sm"
+                placeholder="Enter an ingredient (e.g. Saffron, Cuttlefish, Bream, Mango)..."
                 value={ingredient}
                 onChange={(e) => setIngredient(e.target.value)}
               />
@@ -1327,17 +1572,33 @@ export default function App() {
                 disabled={loading}
                 className="px-4 py-2 rounded-lg bg-blue-800 text-white text-sm font-semibold inline-flex items-center gap-1.5"
               >
-                <Sparkles className="w-4 h-4" /> {loading ? "Loading..." : "Instant Lookup"}
+                <Sparkles className="w-4 h-4" /> {loading ? "Loading..." : "Look Up Flavor"}
               </button>
-              <button
-                type="button"
-                disabled={loading}
-                onClick={() => void lookupFlavor(ingredient, true)}
-                className="px-3 py-2 rounded-lg border border-blue-800 text-blue-800 text-xs font-semibold hover:bg-blue-50"
-              >
-                Deep AI (Ollama)
-              </button>
+              {!demoMode && (
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={() => void lookupFlavor(ingredient, true)}
+                  className="px-3 py-2 rounded-lg border border-blue-800 text-blue-800 text-xs font-semibold hover:bg-blue-50"
+                >
+                  Deep AI (Ollama)
+                </button>
+              )}
             </form>
+
+            <div className="flex flex-wrap items-center gap-1.5 text-xs">
+              <span className="text-zinc-500">Quick try:</span>
+              {["Saffron", "Oysters", "Cuttlefish", "Bream", "Mutton", "Cardamom"].map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => void lookupFlavor(item)}
+                  className="px-2.5 py-1 rounded-full bg-stone-100 hover:bg-blue-50 hover:text-blue-800 border border-stone-200 font-medium"
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
 
             {profile && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
@@ -1358,7 +1619,7 @@ export default function App() {
                     <ul className="mt-1 space-y-1 text-xs">
                       {profile.classic_pairings.map((p) => (
                         <li key={p.ingredient}>
-                          <strong>{p.ingredient}</strong> ({Math.round(p.affinity * 100)}%) — {p.bridge}
+                          <strong>{p.ingredient}</strong> ({(p.affinity * 10).toFixed(1)}/10) — {p.bridge}
                         </li>
                       ))}
                     </ul>
@@ -1369,17 +1630,24 @@ export default function App() {
                     <ul className="mt-1 space-y-1 text-xs">
                       {profile.surprising_pairings.map((p) => (
                         <li key={p.ingredient}>
-                          <strong>{p.ingredient}</strong> ({Math.round(p.affinity * 100)}%) — {p.bridge}
+                          <strong>{p.ingredient}</strong> ({(p.affinity * 10).toFixed(1)}/10) — {p.bridge}
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
-                    <strong>Tip:</strong> {profile.culinary_tip}
+                  <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs space-y-1">
+                    <div>
+                      <strong>Chef&apos;s Tip:</strong> {profile.culinary_tip}
+                    </div>
                     {profile.substitutes.length > 0 && (
-                      <div className="mt-1 text-zinc-600">
+                      <div className="text-zinc-600">
                         <strong>Substitutes:</strong> {profile.substitutes.join(", ")}
+                      </div>
+                    )}
+                    {profile.citations.length > 0 && (
+                      <div className="text-[11px] text-zinc-500 pt-1">
+                        Source: <em>{MODEL_FACTS.cookbookTitle}</em> (p. {profile.citations.map((c) => c.page_number).join(", p. ")})
                       </div>
                     )}
                   </div>
@@ -1387,7 +1655,7 @@ export default function App() {
 
                 <div>
                   <div className="text-xs font-semibold text-zinc-500 uppercase mb-2">
-                    Interactive Pairing Wheel (click any node)
+                    Interactive Pairing Wheel (hover or click any bubble)
                   </div>
                   <FlavorWheelSvg profile={profile} onSelectIngredient={(n) => void lookupFlavor(n)} />
                 </div>
@@ -1396,7 +1664,36 @@ export default function App() {
           </section>
 
           <section className="p-5 rounded-2xl bg-white border border-stone-200 space-y-3">
-            <div className="text-sm font-bold">Two-Ingredient Flavor Bridge Checker</div>
+            <div>
+              <div className="text-sm font-bold">Two-Ingredient Flavor Bridge Checker</div>
+              <p className="text-xs text-zinc-500">
+                Test whether two ingredients work together—and <strong>why</strong> they bridge on the palate.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5 text-xs">
+              <span className="text-zinc-500">Try a pair:</span>
+              {[
+                ["Saffron", "White Chocolate"],
+                ["Lemon", "Oysters"],
+                ["Duck", "Cherry"],
+                ["Bream", "Fennel"],
+              ].map(([a, b]) => (
+                <button
+                  key={`${a}-${b}`}
+                  type="button"
+                  onClick={() => {
+                    setPairA(a);
+                    setPairB(b);
+                    if (demoMode) {
+                      setPairResult(buildSmartPairBridge(a, b, catalog));
+                    }
+                  }}
+                  className="px-2.5 py-1 rounded-full bg-stone-100 hover:bg-blue-50 hover:text-blue-800 border border-stone-200 font-medium"
+                >
+                  {a} + {b}
+                </button>
+              ))}
+            </div>
             <form onSubmit={handlePairCheck} className="flex flex-wrap gap-2">
               <input
                 className="flex-1 min-w-[160px] px-3 py-2 rounded-lg border border-stone-300 text-sm"
@@ -1420,15 +1717,30 @@ export default function App() {
               </button>
             </form>
             {pairResult && (
-              <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 text-xs space-y-1.5">
-                <div className="font-bold text-sm">
-                  {pairResult.ingredient_a} + {pairResult.ingredient_b} —{" "}
-                  {Math.round(pairResult.compatibility_score * 100)}% Match
+              <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 text-xs space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="font-bold text-sm">
+                    {pairResult.ingredient_a} + {pairResult.ingredient_b}
+                  </div>
+                  <span className="px-2.5 py-0.5 rounded-full bg-blue-800 text-white font-semibold">
+                    {(pairResult.compatibility_score * 10).toFixed(1)}/10 Match (
+                    {Math.round(pairResult.compatibility_score * 100)}%)
+                  </span>
                 </div>
-                <div>{pairResult.explanation}</div>
+                <div className="text-stone-700 leading-relaxed">{pairResult.explanation}</div>
+                {pairResult.shared_notes.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-zinc-500">Shared notes:</span>
+                    {pairResult.shared_notes.map((n) => (
+                      <span key={n} className="px-2 py-0.5 rounded-full bg-white border border-stone-200 text-stone-700">
+                        {n}
+                      </span>
+                    ))}
+                  </div>
+                )}
                 {pairResult.suggested_dish && (
                   <div className="text-blue-800 font-medium">
-                    Suggested Dish: {pairResult.suggested_dish}
+                    Dish Idea: {pairResult.suggested_dish}
                   </div>
                 )}
               </div>
@@ -1438,88 +1750,418 @@ export default function App() {
       )}
 
       {tab === "ask" && (
-        <section className="p-5 rounded-2xl bg-white border border-stone-200 space-y-4">
-          <form onSubmit={handleAsk} className="flex gap-2">
-            <input
-              className="flex-1 px-3 py-2 rounded-lg border border-stone-300 text-sm"
-              placeholder="Ask about an ingredient, substitution, or technique..."
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-            <button
-              type="submit"
-              disabled={loading}
-              className="px-4 py-2 rounded-lg bg-blue-800 text-white text-sm font-semibold inline-flex items-center gap-1.5"
-            >
-              <Send className="w-4 h-4" /> {loading ? "Searching..." : "Ask"}
-            </button>
-          </form>
+        <div className="space-y-4">
+          <section className="p-5 rounded-2xl bg-white border border-stone-200 space-y-4">
+            <div>
+              <h2 className="text-base font-bold text-stone-900">Ask the Cookbook AI</h2>
+              <p className="text-xs text-zinc-500">
+                Ask any question about pairings, substitutes, or cooking technique. Answers search{" "}
+                <strong>{MODEL_FACTS.totalLessons} trained lessons</strong> plus{" "}
+                <strong>{MODEL_FACTS.expandedLessons} expanded cookbook pages</strong> (pp. {MODEL_FACTS.pageMin}–{MODEL_FACTS.expandedPageMax}) of{" "}
+                <em>{MODEL_FACTS.cookbookTitle}</em>.
+              </p>
+            </div>
 
-          {response && (
-            <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 text-sm leading-relaxed">
-                {response.answer}
+            <form onSubmit={handleAsk} className="flex gap-2">
+              <input
+                className="flex-1 px-3 py-2 rounded-lg border border-stone-300 text-sm"
+                placeholder="Ask about an ingredient, substitute, or cooking tip (e.g. cuttlefish, salmon substitute, oysters)..."
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+              <button
+                type="submit"
+                disabled={loading}
+                className="px-4 py-2 rounded-lg bg-blue-800 text-white text-sm font-semibold inline-flex items-center gap-1.5"
+              >
+                <Send className="w-4 h-4" /> {loading ? "Searching..." : "Ask"}
+              </button>
+            </form>
+
+            <div className="space-y-1.5">
+              <div className="text-[11px] font-semibold text-zinc-500 uppercase">
+                Click an example question to see it in action
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {response.citations.map((c) => (
-                  <div key={c.index} className="p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
-                    <div className="font-semibold">
-                      [{c.index}] Page {c.page_number} · OCR: {c.ocr_tier} (conf {c.ocr_confidence})
-                    </div>
-                    <p className="text-zinc-600 mt-1">{c.excerpt}</p>
-                  </div>
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  "What flavor note does lemon juice bring out in oysters?",
+                  "What is a suitable substitute for Atlantic salmon?",
+                  "How should cuttlefish be prepared to maintain its texture?",
+                  "What are classic and surprising pairings for bream fish?",
+                  "How should mutton be prepared for best flavor and tenderness?",
+                ].map((sampleQ) => (
+                  <button
+                    key={sampleQ}
+                    type="button"
+                    onClick={() => void submitAskQuery(sampleQ)}
+                    className="px-2.5 py-1 rounded-lg bg-stone-50 hover:bg-blue-50 border border-stone-200 hover:border-blue-300 text-xs text-stone-700 text-left"
+                  >
+                    {sampleQ}
+                  </button>
                 ))}
               </div>
             </div>
-          )}
-        </section>
+
+            {response && (
+              <div className="space-y-4 pt-2">
+                <div className="p-3.5 rounded-xl bg-blue-50/60 border border-blue-200 text-xs space-y-2">
+                  <div className="font-bold text-blue-900 flex items-center gap-1.5">
+                    <Compass className="w-3.5 h-3.5" /> How the AI Found This Answer
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div className="p-2 rounded-lg bg-white border border-blue-100">
+                      <div className="font-semibold text-stone-800">1. Key words spotted</div>
+                      <div className="text-zinc-600 mt-0.5">
+                        {response.matchedTerms && response.matchedTerms.length > 0
+                          ? response.matchedTerms.join(", ")
+                          : "Full question meaning"}
+                      </div>
+                    </div>
+                    <div className="p-2 rounded-lg bg-white border border-blue-100">
+                      <div className="font-semibold text-stone-800">2. Searched Chef AI memory</div>
+                      <div className="text-zinc-600 mt-0.5">
+                        Checked {MODEL_FACTS.totalLessons} distilled cookbook lessons
+                      </div>
+                    </div>
+                    <div className="p-2 rounded-lg bg-white border border-blue-100">
+                      <div className="font-semibold text-stone-800">3. Grounded in book pages</div>
+                      <div className="text-zinc-600 mt-0.5">
+                        {response.citations.length > 0
+                          ? `Verified on page${response.citations.length > 1 ? "s" : ""} ${response.citations.map((c) => c.page_number).join(", ")}`
+                          : "No exact page match found"}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 text-sm leading-relaxed whitespace-pre-line">
+                  {response.answer}
+                </div>
+
+                {response.citations.length > 0 && (
+                  <div className="space-y-2">
+                    <div className="text-xs font-semibold text-zinc-500 uppercase">
+                      Cookbook Source Pages ({response.citations.length})
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {response.citations.map((c) => (
+                        <div key={c.index} className="p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
+                          <div className="font-semibold text-blue-900">
+                            [{c.index}] {MODEL_FACTS.cookbookTitle} — Page {c.page_number}
+                          </div>
+                          <p className="text-zinc-600 mt-1">{c.excerpt}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </section>
+        </div>
       )}
 
-      {tab === "ocr" && (
-        <section className="p-5 rounded-2xl bg-white border border-stone-200 space-y-4">
-          <div className="flex items-center gap-2 font-semibold text-sm">
-            <FileScan className="w-4 h-4 text-blue-800" />
-            <span>Per-Page OCR Checkpoint &amp; Fallback Telemetry</span>
-          </div>
-          {stats && (
-            <div className="grid grid-cols-3 gap-3 text-xs">
-              <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                <div className="text-zinc-500">Pages Processed</div>
-                <div className="text-lg font-bold">{stats.total_pages_processed}</div>
+      {tab === "how" && (
+        <div className="space-y-6">
+          <section className="p-5 rounded-2xl bg-gradient-to-br from-blue-50/70 via-white to-amber-50/60 border border-stone-200 space-y-4">
+            <div>
+              <h2 className="text-base font-bold text-stone-900">
+                How This Kitchen AI Works (In Plain English)
+              </h2>
+              <p className="text-xs text-zinc-600 mt-0.5">
+                No technical background needed. Click any step below to see how we turned a 320-page physical cookbook
+                into an interactive sous-chef for flavor pairings, substitutes, and prep tips.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              {[
+                {
+                  step: "Step 1",
+                  title: "Reading the Cookbook",
+                  short: "320 scanned pages",
+                  detail:
+                    "We scanned all 320 pages of The CookBook of Ingredients into searchable text. Whenever a page had tricky fonts or layout, an AI vision reader double-checked it so nothing was missed.",
+                  example: "Example: Page 94 on Cuttlefish & Page 248 on Saffron became clean, searchable text.",
+                },
+                {
+                  step: "Step 2",
+                  title: "Extracting Chef Lessons",
+                  short: `${MODEL_FACTS.totalLessons} Q&A lessons`,
+                  detail: `From ${MODEL_FACTS.uniquePages} pages (pp. ${MODEL_FACTS.pageMin}–${MODEL_FACTS.pageMax}), we distilled ${MODEL_FACTS.totalLessons} practical kitchen Q&As covering pairings, substitutes, prep methods, and classic dishes.`,
+                  example:
+                    "Example: 'How should cuttlefish be prepared?' → 'Casserole slowly; pan-frying over 1 min toughens it.' (p. 94)",
+                },
+                {
+                  step: "Step 3",
+                  title: "Training the Chef AI",
+                  short: "Qwen2.5-3B fine-tuned",
+                  detail: `We trained a dedicated culinary AI (${MODEL_FACTS.modelId}) on ${MODEL_FACTS.trainCount} training lessons and tested it on ${MODEL_FACTS.evalCount} unseen questions so it speaks like a knowledgeable chef.`,
+                  example:
+                    "Instead of guessing from generic internet recipes, the AI prioritizes flavor rules from the cookbook.",
+                },
+                {
+                  step: "Step 4",
+                  title: "Helping You Plate",
+                  short: "Interactive kitchen tools",
+                  detail:
+                    "Use Dish Builder to check taste balance, Pairings & Substitutes to test two ingredients or swap missing ones, and Ask Cookbook AI to get page-cited answers.",
+                  example:
+                    "Every score, substitute, and tip links back to real flavor notes or an exact cookbook page.",
+                },
+              ].map((item, idx) => {
+                const isActive = activeStep === idx;
+                return (
+                  <button
+                    key={item.step}
+                    type="button"
+                    onClick={() => setActiveStep(idx)}
+                    className={`p-3.5 rounded-xl border text-left transition-all ${
+                      isActive
+                        ? "bg-blue-800 text-white border-blue-800 shadow-sm"
+                        : "bg-white text-stone-800 border-stone-200 hover:border-blue-400"
+                    }`}
+                  >
+                    <div className={`text-[10px] font-bold uppercase ${isActive ? "text-blue-200" : "text-blue-800"}`}>
+                      {item.step}
+                    </div>
+                    <div className="text-sm font-bold mt-0.5">{item.title}</div>
+                    <div className={`text-xs mt-1 ${isActive ? "text-blue-100" : "text-zinc-500"}`}>{item.short}</div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {(() => {
+              const stepData = [
+                {
+                  title: "Step 1: Turning Paper Pages into Searchable Text",
+                  detail:
+                    "We scanned all 320 pages of The CookBook of Ingredients. Standard text pages were read directly, scanned pages were read automatically, and 22 tricky pages were re-read by a vision AI for accuracy (87% average readability).",
+                  example: "Cookbook Page 94 → Extracted Cuttlefish prep & texture notes.",
+                },
+                {
+                  title: `Step 2: Distilling ${MODEL_FACTS.totalLessons} Practical Chef Lessons`,
+                  detail: `Instead of dumping raw textbook paragraphs, we extracted ${MODEL_FACTS.totalLessons} clear chef Q&A lessons across ${MODEL_FACTS.uniquePages} pages: ${MODEL_FACTS.categoryCounts.map((c) => `${c.count} ${c.category}`).join(", ")}.`,
+                  example: "Page 65 → 'Substitute for Atlantic salmon?' → 'Chinook salmon (slightly leaner, still succulent and sweet).'",
+                },
+                {
+                  title: "Step 3: Training Our Dedicated Chef AI Model",
+                  detail: `We fine-tuned ${MODEL_FACTS.baseModel} on ${MODEL_FACTS.trainCount} of those lessons (holding back ${MODEL_FACTS.evalCount} to test accuracy) and published both the model and dataset openly on Hugging Face.`,
+                  example: `Model: ${MODEL_FACTS.modelId} · Dataset: ${MODEL_FACTS.datasetId}`,
+                },
+                {
+                  title: "Step 4: Using the Studio During Prep & Menu Design",
+                  detail:
+                    "Click ingredients in Dish Builder to balance Sweet, Bright, Earthy, Spice, Herbal, and Umami. Use Pairings & Substitutes when you're missing an ingredient, or Ask Cookbook AI for exact page-cited advice.",
+                  example: "Tip: Click any lesson below to test it live in Ask Cookbook AI!",
+                },
+              ][activeStep];
+              return (
+                <div className="p-4 rounded-xl bg-white border border-stone-200 space-y-1.5 text-xs">
+                  <div className="font-bold text-sm text-stone-900">{stepData.title}</div>
+                  <p className="text-stone-700 leading-relaxed">{stepData.detail}</p>
+                  <div className="text-blue-800 font-medium pt-0.5">{stepData.example}</div>
+                </div>
+              );
+            })()}
+          </section>
+
+          <section className="p-5 rounded-2xl bg-white border border-stone-200 space-y-3">
+            <h3 className="text-sm font-bold text-stone-900">Reading the Kitchen Scores &amp; Visuals</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+                <div className="font-bold text-blue-900">Compatibility Score (e.g. 9.2/10)</div>
+                <p className="text-zinc-600">
+                  Shows how strongly two ingredients belong together based on shared aroma notes and classic kitchen use.
+                  8.5+ is a reliable crowd-pleaser; 7.5–8.4 is a creative contrast.
+                </p>
               </div>
-              <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                <div className="text-zinc-500">Avg OCR Confidence</div>
-                <div className="text-lg font-bold">{(stats.avg_confidence * 100).toFixed(1)}%</div>
+              <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+                <div className="font-bold text-amber-800">Classic vs. Surprising Lines</div>
+                <p className="text-zinc-600">
+                  On the Pairing Wheel, <strong className="text-blue-800">solid blue</strong> lines are traditional
+                  matches (like Saffron + Rice), while <strong className="text-amber-700">dashed amber</strong> lines
+                  are unexpected twists (like Saffron + White Chocolate).
+                </p>
               </div>
-              <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                <div className="text-zinc-500">Tier-2 Fallbacks</div>
-                <div className="text-lg font-bold">{stats.fallback_count}</div>
+              <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+                <div className="font-bold text-stone-800">On the Tongue (6 Taste Bars)</div>
+                <p className="text-zinc-600">
+                  Tracks whether your dish leans <em>Sweet, Bright, Earthy, Spice, Herbal,</em> or <em>Umami</em>. If a
+                  dish tastes flat, look for the lowest bar—often adding Bright (acid) or Herbal (fresh finish) wakes it up.
+                </p>
               </div>
             </div>
-          )}
-          <table className="w-full text-xs border-collapse">
-            <thead>
-              <tr className="border-b border-stone-200 text-left text-zinc-500">
-                <th className="py-2">Page</th>
-                <th>Tier Used</th>
-                <th>Confidence</th>
-                <th>Chars</th>
-                <th>Latency</th>
-              </tr>
-            </thead>
-            <tbody>
-              {pages.map((p) => (
-                <tr key={p.page_number} className="border-b border-stone-100">
-                  <td className="py-2 font-mono">{p.page_number}</td>
-                  <td className="font-mono">{p.tier_used}</td>
-                  <td>{p.confidence}</td>
-                  <td>{p.char_count}</td>
-                  <td>{p.duration_ms}ms</td>
-                </tr>
+          </section>
+
+          <section className="p-5 rounded-2xl bg-white border border-stone-200 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-bold text-stone-900">
+                  Explore What Our Chef AI Learned ({MODEL_FACTS.totalLessons} Real Lessons)
+                </h3>
+                <p className="text-xs text-zinc-500">
+                  Browse actual knowledge extracted from our trained model&apos;s dataset. Click &ldquo;Ask AI&rdquo; on any card to test it.
+                </p>
+              </div>
+              <input
+                className="w-full sm:w-64 px-3 py-1.5 rounded-lg border border-stone-300 text-xs"
+                placeholder="Search lessons (e.g. salmon, mussel, stew)..."
+                value={lessonSearch}
+                onChange={(e) => setLessonSearch(e.target.value)}
+              />
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setLessonCategory("All")}
+                className={`px-2.5 py-1 rounded-full text-xs font-medium border ${
+                  lessonCategory === "All"
+                    ? "bg-blue-800 text-white border-blue-800"
+                    : "bg-stone-50 text-zinc-700 border-stone-200 hover:border-blue-400"
+                }`}
+              >
+                All ({MODEL_FACTS.totalLessons})
+              </button>
+              {MODEL_FACTS.categoryCounts.map((c) => (
+                <button
+                  key={c.category}
+                  type="button"
+                  onClick={() => setLessonCategory(c.category)}
+                  className={`px-2.5 py-1 rounded-full text-xs font-medium border ${
+                    lessonCategory === c.category
+                      ? "bg-blue-800 text-white border-blue-800"
+                      : "bg-stone-50 text-zinc-700 border-stone-200 hover:border-blue-400"
+                  }`}
+                >
+                  {c.category} ({c.count})
+                </button>
               ))}
-            </tbody>
-          </table>
-        </section>
+            </div>
+
+            {(() => {
+              const q = lessonSearch.trim().toLowerCase();
+              const filtered = TRAINED_LESSONS.filter((l: TrainedLesson) => {
+                const catOk = lessonCategory === "All" || l.category === lessonCategory;
+                const textOk =
+                  !q ||
+                  l.question.toLowerCase().includes(q) ||
+                  l.answer.toLowerCase().includes(q);
+                return catOk && textOk;
+              });
+              const shown = filtered.slice(0, 12);
+              return (
+                <div className="space-y-3">
+                  <div className="text-[11px] text-zinc-500">
+                    Showing {shown.length} of {filtered.length} matching lessons
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {shown.map((lesson) => (
+                      <div
+                        key={lesson.id}
+                        className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs flex flex-col justify-between gap-2"
+                      >
+                        <div className="space-y-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-[10px] font-semibold">
+                              {lesson.category}
+                            </span>
+                            <span className="text-[11px] text-zinc-500 font-medium">Page {lesson.page}</span>
+                          </div>
+                          <div className="font-bold text-stone-900">{lesson.question}</div>
+                          <p className="text-zinc-600 leading-relaxed">{lesson.answer}</p>
+                        </div>
+                        <div className="flex justify-end">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setTab("ask");
+                              void submitAskQuery(lesson.question);
+                            }}
+                            className="px-2.5 py-1 rounded-lg bg-white border border-stone-300 hover:border-blue-500 text-[11px] font-semibold text-blue-800"
+                          >
+                            Test in Ask AI →
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
+          </section>
+
+          <section className="p-5 rounded-2xl bg-white border border-stone-200 space-y-3">
+            <button
+              type="button"
+              onClick={() => setShowScanDetails((prev) => !prev)}
+              className="w-full flex items-center justify-between gap-2 text-left"
+            >
+              <div className="flex items-center gap-2 font-semibold text-sm">
+                <FileScan className="w-4 h-4 text-blue-800" />
+                <span>Book Digitization &amp; Scan Quality (320 Pages)</span>
+              </div>
+              {showScanDetails ? (
+                <ChevronUp className="w-4 h-4 text-zinc-500" />
+              ) : (
+                <ChevronDown className="w-4 h-4 text-zinc-500" />
+              )}
+            </button>
+            <p className="text-xs text-zinc-500">
+              Behind the scenes, we checked every page of the physical book to make sure recipes and ingredient notes were read accurately.
+            </p>
+            {showScanDetails && (
+              <div className="space-y-4 pt-2">
+                {stats && (
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
+                      <div className="text-zinc-500">Cookbook Pages Read</div>
+                      <div className="text-lg font-bold">{stats.total_pages_processed}</div>
+                    </div>
+                    <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
+                      <div className="text-zinc-500">Average Readability</div>
+                      <div className="text-lg font-bold">{(stats.avg_confidence * 100).toFixed(1)}%</div>
+                    </div>
+                    <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
+                      <div className="text-zinc-500">Pages Double-Checked by AI Vision</div>
+                      <div className="text-lg font-bold">{stats.fallback_count}</div>
+                    </div>
+                  </div>
+                )}
+                <table className="w-full text-xs border-collapse">
+                  <thead>
+                    <tr className="border-b border-stone-200 text-left text-zinc-500">
+                      <th className="py-2">Page</th>
+                      <th>How It Was Read</th>
+                      <th>Readability</th>
+                      <th>Characters</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {pages.map((p) => {
+                      const friendlyTier =
+                        p.tier_used === "text_layer"
+                          ? "Direct Digital Text"
+                          : p.tier_used === "rapidocr"
+                            ? "Standard Page Scan"
+                            : "AI Vision Re-read";
+                      return (
+                        <tr key={p.page_number} className="border-b border-stone-100">
+                          <td className="py-2 font-mono">{p.page_number}</td>
+                          <td>{friendlyTier}</td>
+                          <td>{Math.round(p.confidence * 100)}%</td>
+                          <td>{p.char_count}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+        </div>
       )}
     </div>
   );
