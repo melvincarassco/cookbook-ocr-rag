@@ -671,7 +671,7 @@ export default function App() {
   const [dishPalette, setDishPalette] = useState<string[]>(() => {
     const param = new URLSearchParams(window.location.search).get("ingredients");
     if (param) {
-      const parsed = param.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 5);
+      const parsed = param.split(",").map((s) => s.trim()).filter(Boolean);
       if (parsed.length > 0) return parsed;
     }
     return ["Saffron", "Fennel", "Lemon"];
@@ -698,7 +698,7 @@ export default function App() {
       .join(" | ");
     const lines = [
       `STATION PREP CARD — ${dishMethod.toUpperCase()}`,
-      `Ingredients (${dishPalette.length}/5):`,
+      `Ingredients (${dishPalette.length}):`,
       ...dishPalette.map((item) => `  - ${item} [${dishRoles[item] || "Component"}]`),
       `Flavor Families: ${dishAnalysis.families.join(", ") || "None"}`,
       `Concept: ${dishAnalysis.concept}`,
@@ -842,22 +842,24 @@ export default function App() {
         const match = fam.ingredients.find((i) => i.name.toLowerCase() === name.toLowerCase());
         if (match) {
           const axis = familyBoost[fam.family];
-          if (axis) scores[axis] = Math.min(10, scores[axis] + 3.5);
+          if (axis) scores[axis] += 3.5;
           if (match.notes.some((n) => ["sweet", "honeyed", "fruity", "tropical"].includes(n))) {
-            scores.Sweet = Math.min(10, scores.Sweet + 2.5);
+            scores.Sweet += 2.5;
           }
           if (match.notes.some((n) => ["tart", "zesty", "sharp", "tangy"].includes(n))) {
-            scores.Bright = Math.min(10, scores.Bright + 2.5);
+            scores.Bright += 2.5;
           }
           if (match.notes.some((n) => ["earthy", "woody", "woodsy", "smoky"].includes(n))) {
-            scores.Earthy = Math.min(10, scores.Earthy + 2.5);
+            scores.Earthy += 2.5;
           }
         }
       }
     }
+    const peak = Math.max(...Object.values(scores));
+    const scale = peak > 10 ? 10 / peak : 1;
     return Object.entries(scores).map(([label, value]) => ({
       label,
-      value: Number(value.toFixed(1)),
+      value: Number(Math.min(10, value * scale).toFixed(1)),
     }));
   }
 
@@ -866,9 +868,6 @@ export default function App() {
       const exists = prev.some((i) => i.toLowerCase() === name.toLowerCase());
       if (exists) {
         return prev.filter((i) => i.toLowerCase() !== name.toLowerCase());
-      }
-      if (prev.length >= 5) {
-        return [...prev.slice(1), name];
       }
       return [...prev, name];
     });
@@ -986,7 +985,7 @@ export default function App() {
               <div className="flex items-start gap-2.5">
                 <Lightbulb className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                 <div className="text-stone-700">
-                  <strong>New here?</strong> Pick up to 5 ingredients below to see how their tastes balance on the tongue
+                  <strong>New here?</strong> Pick ingredients below to see how their tastes balance on the tongue
                   (<em>Sweet, Bright, Earthy, Spice, Herbal, Umami</em>). Click any ingredient name to inspect its pairing
                   wheel, or{" "}
                   <button
@@ -1015,7 +1014,7 @@ export default function App() {
                   <Flame className="w-4 h-4 text-amber-600" />
                   <h2 className="text-base font-bold text-stone-900">Interactive Dish Builder</h2>
                   <span className="text-[11px] px-2 py-0.5 rounded-full bg-white border border-stone-200 text-zinc-600">
-                    {dishPalette.length}/5 ingredients
+                    {dishPalette.length} {dishPalette.length === 1 ? "ingredient" : "ingredients"}
                   </span>
                 </div>
                 <p className="text-xs text-zinc-500 mt-0.5">
