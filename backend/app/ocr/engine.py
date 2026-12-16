@@ -1,4 +1,5 @@
 import base64
+import re
 import shutil
 import subprocess
 import tempfile
@@ -26,6 +27,24 @@ def _alnum_ratio(text: str) -> float:
         return 0.0
     alnum = sum(1 for ch in text if ch.isalnum())
     return alnum / len(text)
+
+
+_METRIC_TOKEN_RE = re.compile(r"^\d+(?:[a-zA-Z]{1,4})$")
+
+
+def _clean_word_ratio(text: str) -> float:
+    """Detect garbled OCR text layers (e.g. 'S@ffr0n 1OOg cr3am') before indexing."""
+    words = text.split()
+    if not words:
+        return 0.0
+    clean = 0
+    for raw in words:
+        tok = raw.strip(".,;:!?()[]{}\"'%-/")
+        if not tok:
+            continue
+        if tok.isalpha() or tok.isdigit() or _METRIC_TOKEN_RE.match(tok):
+            clean += 1
+    return clean / len(words)
 
 
 class RapidOCREngine:
@@ -115,9 +134,13 @@ class MultiTierOCRPipeline:
     def process_page(self, page: fitz.Page, page_number: int) -> PageOCRResult:
         t0 = time.perf_counter()
 
-        # Tier 0: Native PDF text layer
+        # Tier 0: Native PDF text layer (must pass both alnum and clean-word quality gates)
         raw_text = (page.get_text("text") or "").strip()
-        if len(raw_text) >= self._settings.min_text_chars and _alnum_ratio(raw_text) >= 0.45:
+        if (
+            len(raw_text) >= self._settings.min_text_chars
+            and _alnum_ratio(raw_text) >= 0.45
+            and _clean_word_ratio(raw_text) >= 0.70
+        ):
             return PageOCRResult(
                 page_number=page_number,
                 tier_used=OCRTier.TEXT_LAYER,

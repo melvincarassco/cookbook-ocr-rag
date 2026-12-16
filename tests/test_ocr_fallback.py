@@ -168,3 +168,28 @@ async def test_api_query_and_ocr_stats(tmp_path: Path) -> None:
     assert body["citations"][0]["page_number"] == 1
     assert body["citations"][0]["ocr_tier"] == "rapidocr"
     cp.close()
+
+
+def test_garbled_text_layer_falls_back_to_rapidocr(tmp_path: Path) -> None:
+    pdf_path = tmp_path / "garbled_layer.pdf"
+    doc = fitz.open()
+    page = doc.new_page()
+    page.insert_text((72, 72), "1OOg S@ffr0n 2OOml cr3am w@rm st0ck")
+    doc.save(pdf_path)
+    doc.close()
+
+    settings = Settings(env="test", min_text_chars=20, min_ocr_confidence=0.6)
+    pipeline = MultiTierOCRPipeline(
+        settings=settings,
+        primary_ocr=StubRapidOCR(
+            text="100g Saffron 200ml cream warm stock", conf=0.93
+        ),
+        fallback_ocr=StubFallbackOCR("", 0.0, fail=True),
+    )
+
+    doc_read = fitz.open(pdf_path)
+    result = pipeline.process_page(doc_read[0], page_number=1)
+    doc_read.close()
+
+    assert result.tier_used == OCRTier.RAPIDOCR
+    assert "Saffron" in result.text
