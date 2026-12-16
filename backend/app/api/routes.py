@@ -2,6 +2,7 @@ from pathlib import Path
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from backend.app.core.schemas import OCRStats, PageOCRResult, QueryResponse
@@ -51,6 +52,30 @@ def get_pdf_name(request: Request) -> str:
 @router.get("/healthz")
 async def healthz() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@router.get("/readyz", response_model=None)
+async def readyz(
+    service: Annotated[CookbookService, Depends(get_service)],
+    checkpoints: Annotated[OCRCheckpointStore, Depends(get_checkpoints)],
+) -> dict[str, object] | JSONResponse:
+    """Readiness probe: verifies SQLite checkpoint store and LLM inference server are ready."""
+    llm_ready = await service._llm.is_healthy()
+    sqlite_ready = False
+    try:
+        checkpoints._conn.execute("SELECT 1").fetchone()
+        sqlite_ready = True
+    except Exception:
+        sqlite_ready = False
+
+    payload: dict[str, object] = {
+        "status": "ready" if (llm_ready and sqlite_ready) else "not_ready",
+        "llm_ready": llm_ready,
+        "sqlite_ready": sqlite_ready,
+    }
+    if not (llm_ready and sqlite_ready):
+        return JSONResponse(status_code=503, content=payload)
+    return payload
 
 
 @router.get("/api/v1/ocr/stats", response_model=OCRStats)

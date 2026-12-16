@@ -159,6 +159,9 @@ async def test_api_query_and_ocr_stats(tmp_path: Path) -> None:
     client = TestClient(app)
 
     assert client.get("/healthz").status_code == 200
+    ready = client.get("/readyz")
+    assert ready.status_code == 200
+    assert ready.json() == {"status": "ready", "llm_ready": True, "sqlite_ready": True}
     assert client.get("/api/v1/ocr/stats").json()["total_pages_processed"] == 1
     assert len(client.get("/api/v1/ocr/pages").json()) == 1
 
@@ -193,3 +196,39 @@ def test_garbled_text_layer_falls_back_to_rapidocr(tmp_path: Path) -> None:
 
     assert result.tier_used == OCRTier.RAPIDOCR
     assert "Saffron" in result.text
+
+
+class UnhealthyLLM(FakeLLM):
+    async def is_healthy(self) -> bool:
+        return False
+
+
+def test_readyz_returns_503_when_llm_unavailable(tmp_path: Path) -> None:
+    pdf_path = tmp_path / "empty.pdf"
+    _create_blank_pdf(pdf_path, pages=1)
+    settings = Settings(
+        env="test",
+        pdf_path=str(pdf_path),
+        state_db=str(tmp_path / "readyz.db"),
+        qdrant_in_memory=True,
+        dense_dimension=16,
+    )
+    cp = OCRCheckpointStore(db_path=settings.state_db)
+    svc = CookbookService(
+        settings=settings,
+        ocr_pipeline=MultiTierOCRPipeline(
+            settings=settings,
+            primary_ocr=StubRapidOCR("ok", 0.9),
+            fallback_ocr=StubFallbackOCR("", 0.0, fail=True),
+        ),
+        checkpoint_store=cp,
+        embedder=FakeEmbedder(16),
+        vector_store=CookbookVectorStore(QdrantClient(":memory:"), "test", dense_dim=16),
+        llm=UnhealthyLLM(),
+    )
+    client = TestClient(create_app(settings=settings, service=svc, checkpoints=cp))
+    assert client.get("/healthz").status_code == 200
+    resp = client.get("/readyz")
+    assert resp.status_code == 503
+    assert resp.json() == {"status": "not_ready", "llm_ready": False, "sqlite_ready": True}
+    cp.close()
